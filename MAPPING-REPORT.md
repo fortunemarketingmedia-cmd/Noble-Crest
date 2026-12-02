@@ -487,3 +487,96 @@ Re-scanned the whole `react-app/src` after this round's changes: no lorem ipsum,
 9. A proper info sheet for Purva Emerald Bay if they want it published.
 
 No commits were made — all changes are in the working tree for review.
+
+---
+
+## 11. Round 4 — Part 1: branding fix + brochure image extraction
+
+### Branding fix
+- The "NobelCrest Powered by eXp" lockup is now styled text (not the blurry 270×138px logo image): **NobelCrest** bold, "Powered by" lighter/smaller, **eXp** bold with exact casing (lowercase e, capital X, lowercase p) — `text-transform:none!important` was needed since the topbar/footer both apply uppercase styling that was silently turning "eXp" into "EXP".
+- Footer: lockup redone without the logo image.
+- Header: the full topbar already hides below 620px (`'.topbar{display:none}'`), so the lockup was duplicated into the nav row itself for mobile only (`.brand-group .exp-tag`, shown only ≤620px, hidden on desktop where the topbar version shows instead) — the header grows a few px taller on mobile to fit it, nothing is clipped, and the burger menu still opens correctly below it.
+- Verified: no "Noble Crest" (two words) or typo'd spellings anywhere in the codebase; the lowercase instances that exist are all internal identifiers (data attributes, storage keys, email/file names), correctly left alone.
+- Screenshots saved to `round4-screenshots/` in the session scratchpad (desktop + 375px mobile, header + footer) — not committed to the repo.
+
+### Brochure image extraction — per project
+
+| Project | Before | After | Source | Notes |
+|---|---|---|---|---|
+| Godrej Ivara | 0 (placeholder) | **12** | `godrej-ivara-brochure.pdf`, pages 12–50 | Real exterior, site plan, amenity and interior renders — plenty of generic nearby-landmark sketches and stock construction photos on other pages were excluded. |
+| Codename NeverBefore | 0 (placeholder) | **2** | Two official VTP teaser creatives in the client folder root (`Codename - Never Before_Blissful Living.jpg`, `VTP Codename Never Before_Teaser 1.jpg`) — not from a brochure (none exists), but legitimate client-sent marketing images, distinct from the excluded "Villas in the Sky Reference Images" mood-board folder. | **Note:** both teaser images carry the text "Coming Soon in Mahalunge & New Kharadi" baked in — new location info not yet reflected in the published location field (still "Pune, location to be confirmed"). Left the text field unchanged since this round is images-only; flagging for your decision. |
+| Mahindra Ivylush | 0 (placeholder) | **1** | `00003118-PHOTO-2026-11-23-12-55-04.jpg` from the client folder (NOT the excluded brochure) | Confirmed Mahindra Ivylush by its RERA numbers and "Home of Positive Energy" tagline baked into the image, matching config.js exactly. Re-searched the surrounding chat burst for more — nothing else exists. This also resolves (again) the old `00003118`/`00003120` "unsure" pair from round 1: `00003120` turned out to be a cost-sheet scan (2BHK/3BHK pricing + a **new RERA number, P52100056152, for Nyati Evoque** — not used, since this round is images-only; flagging it). |
+| Nyati Evoque | 0 (placeholder) | **0 — confirmed no source** | — | Checked all 4 unit floor-plan PDFs (pure vector line drawings, no embedded images) and the one unclear scanned doc (`00003133`, a generic payment-schedule page, not project-specific). No brochure exists for this project at all. Stays on the placeholder. |
+| Majestique Evolvus | 4 | **12** | `00003045-Evolvus Presenter.pdf` (the other two brochures already in `public/`, `00003043`/`00003044`, turned out to be almost entirely floor-plan sheets) | Added site masterplan, landscape walkway, podium clubhouse/seating, sports terrace, pool deck, a city-view living room interior and a bathroom interior. |
+| Trump Towers Pune | 2 | **6** | `trump-towers-presenter.pdf` | Added 4 images, all confirmed by visible "TRUMP TOWERS" signage in the shot itself. Deliberately **excluded** several other images from the same brochure — a slender skyscraper, a tropical resort, a detached villa, generic unbranded amenity/bedroom renders — because they visually depict a different building design and are almost certainly reused international Trump-brand marketing imagery, not Trump Towers Pune itself. |
+| Duville Avira | 2 | **12** | `duville-avira-brochure.pdf` | Added dusk exterior, aerial masterplan, yoga deck, amenities collage, podium pool, aerial pool/garden, home theatre, kids' play, library, cricket net — all explicitly "Duville AVIRA" branded in the source pages. |
+| Riverdale Grand | 2 | **14** | `riverdale-grand-brochure.pdf` | Added exterior/aerial riverside shots, a branded "Riverdale" lobby reception render, site masterplan, kids' play, pool deck/garden, football court, basketball court, mini-golf path. Skipped generic Pune-heritage building photos and lifestyle stock-model photos also present in the brochure. |
+| Yoo Villas | 3 | **11** | `yoo-villas-brochure.pdf` | Added an aerial view of the actual villa community, the site plan, and 6 Kelly Hoppen-styled interior renders (study, bedroom ×2, bathroom, living room, dining) — consistent with the project's known "designed by Kelly Hoppen" branding. Skipped Pune heritage landmark photos, designer headshots, and generic nature/bird stock photography also present in the same brochure. |
+| The One at Purva Atmosphere | 1 | **1 — not touched** | — | Its own brochure (`the-one-purva-atmosphere-brochure.pdf`) turned out to be a shared comparison document covering three different Purva District sub-projects side by side — "Atmosphere", "Emerald Bay" and "Silversands" — with no way to safely tell which images belong to which without risking mixing in Purva Emerald Bay content (which is explicitly held back). Left this project at its 1 already-confirmed image rather than risk cross-contamination. |
+
+Projects not touched because they already had 6+ images and no urgent gap: VTP Aurelia (18), Kumar 47 East (14), Yoo Pune (5), 57 Avenue (5) — both of the last two are close to the 6 target but not re-checked this round for time.
+
+`public/projects/` grew from ~219MB to ~233MB (new WebP images only; all under ~700KB each).
+
+### Still need from the client (new items this round)
+10. Confirm whether Codename NeverBefore's location should be updated to "Mahalunge & New Kharadi" per its own teaser creative text.
+11. A project-specific e-brochure for The One at Purva Atmosphere (its current one is a shared multi-project document, unusable for safe image extraction).
+12. New Nyati Evoque RERA number found on a cost-sheet scan (P52100056152) — not yet added to the site, pending your confirmation it's correct and current.
+
+Build verified clean after every change in this round. No commits were made.
+
+---
+
+## Round 4 — Part 2: animations & scroll effects
+
+Built on top of Part 1 without touching its work. No commits were made.
+
+### Library choice
+Added **Framer Motion** (`framer-motion@14`) only — no GSAP, no Lenis. Reasoning:
+- Framer Motion's `useScroll`/`useTransform` cleanly covers parallax, `whileInView`/`useInView` covers scroll-reveal and image-reveal, `whileHover` covers hover polish, and `AnimatePresence` covers page transitions — one library, one mental model, for every item on the list.
+- **Lenis (smooth-scroll) was deliberately skipped.** It intercepts native scroll and would have needed extra wiring to stay in sync with Framer Motion's scroll-linked parallax values, the site's existing `.journey-sticky` sticky sidebar, the new sticky "curtain" sections, and the `#enquire` anchor link used by "Begin a Conversation" / "Start your requirement" — several interacting pieces that are each individually safe but riskier to keep correct together under a second scroll-hijacking layer. The site already has `html{scroll-behavior:smooth}`. This is a judgment call to flag, not a half-finished task — happy to revisit if you want Lenis specifically.
+
+### What was added, and where
+1. **Parallax** — `PageHero.jsx` (every category/detail page hero) and `Cta.jsx` (the closing call-to-action on every page) now have their background image on a separate layer that drifts at a different rate than the page scroll (±7–8%, reduced to 0 under `prefers-reduced-motion`). The homepage hero gets the same treatment plus the curtain effect below.
+2. **Fade-in on scroll** — kept the site's existing `.rv`/`useReveal` mechanism (it already does fade+slide+blur, once-only, via IntersectionObserver) and added **stagger**: every card grid (featured projects, markets, journey steps, services, leadership, project cards on category pages, project detail galleries) now passes an index-based `transitionDelay` so items cascade in rather than popping together.
+3. **Sticky background with overlapping sections** — implemented in **two** places on the homepage, both using `position: sticky` (never `background-attachment: fixed`, which the brief correctly flagged as broken on iOS Safari):
+   - **Hero → search/intro content**: the hero pins for an extra ~50vh of scroll before the page continues normally underneath it (the existing search-bar overlap and everything after is untouched and still lines up correctly).
+   - **"Why Nobelcrest" → "Leadership"**: the dark "Why Nobelcrest" panel pins full-screen, and the white Leadership section visibly slides up and covers it as you keep scrolling — confirmed visually in testing (screenshot `02-curtain-overlap-midscroll.jpg`).
+   - Both are desktop-only by design: the "Why Nobelcrest" curtain reverts to normal static stacking below 980px, and the hero's pin reverts below 620px, because forcing a fixed-height pin on a variable-height, multi-row grid at narrow widths risked clipped or overlapping content. The hero's parallax and fade-ins still work fine on mobile; only the "hold" pin behavior is scoped to larger screens.
+4. **Image reveal** — new `RevealImage` component (scale-down + fade as it enters the viewport, once) used for every project gallery image, every category-page card image, the homepage's featured-project and market-card images. It manages its own hover-zoom too (`whileHover`), replacing the old CSS-only hover-zoom for these elements specifically, since Framer Motion's inline `transform` would otherwise have silently overridden a separate CSS `:hover` rule — verified the zoom still fires correctly after this change.
+5. **Hover effects** — cards (`.card`, `.preview-card`, `.project-overview-card`, leadership cards) now lift a few pixels with a soft shadow on hover, on top of the existing image zoom. Buttons (`.btn`) get a small upward nudge on hover alongside the existing colour swap.
+6. **Smooth counters** — new `CountUpText` component animates the real "20+ / 30+ / 4+ Years of Experience" figures already on the Home and About pages (parses the leading number out of the existing string, no new/fake data). Nothing else on the site had a genuine number worth animating, so nothing else was touched here.
+7. **Page transitions** — added a simple 0.3s cross-fade between routes (`App.jsx`, `AnimatePresence` + `Routes location={location}`), the standard React Router + Framer Motion pattern. Explicitly tested: the project detail page's own "← Back" link, the browser's native Back button, and direct URL navigation all transition correctly and land on the right page every time.
+
+### Hard rules — how each was met
+- **Durations**: 0.3s (page transitions) to 0.9s (reveals), eased, nothing flashy.
+- **Transform/opacity only**: every animated property is `transform` or `opacity` — no layout properties animated anywhere.
+- **`prefers-reduced-motion`**: every parallax value collapses to 0%, every pin/curtain section reverts to normal static flow, hover-lift transitions are removed, and `RevealImage`'s hover-zoom is disabled — all gated through Framer Motion's `useReducedMotion()` plus a matching CSS media-query block as a second layer of defence.
+- **Content stays visible if animations fail**: `useReveal.js` now force-reveals its element after a 2.5s timeout if the IntersectionObserver never fires; `RevealImage` has the same 3s safety timeout; `index.html` got a `<noscript>` rule forcing `.rv` elements fully visible if JavaScript is off. (Being a client-rendered React app, nothing renders at all without JavaScript regardless — this covers the realistic failure mode of "JS loaded but something else on the page threw," not literal no-JS, which no CSR app can satisfy.)
+- **Nothing broken**: explicitly re-tested after all changes — `BioModal` (open/close/Esc/outside-click), the Enquire modal (open via "Begin a Conversation" and the floating button, form fields present and submit button intact), the "← Back" link, brochure downloads, the Riverdale Grand 13-row pricing table (renders and scrolls exactly as before), and the Contact page form. Ran the same zero-404 asset check used in prior rounds across **all 14 project pages** after the animation changes — all still clean, no cross-project media.
+- **Lazy-loading**: untouched — `RevealImage` still passes `loading="lazy"` through by default.
+
+### Verification performed
+- `npm run build` — clean, no errors (one pre-existing Vite advisory about bundle size after adding Framer Motion; not an error).
+- Dev server walkthrough: homepage full scroll (hero parallax → search overlap → featured projects → markets → journey → services → Why Nobelcrest curtain → Leadership → FAQ → CTA), About page (bio popups), Contact page (form), and all 14 project detail pages on desktop, confirmed via the same scripted asset-check used in prior rounds (zero 404s, zero cross-project media on every one).
+- Mobile (375px) spot-checked: homepage hero, the "Why Nobelcrest" section (confirmed it reverts to normal stacking, not pinned), and a project page with a pricing table — all render cleanly with no clipped or broken content.
+- No console errors observed at any point in this testing.
+- Screenshots saved to `round4-screenshots/` in the session scratchpad (not committed): homepage hero at rest, the curtain overlap mid-scroll, the Enquire modal over the parallax hero, and the mobile hero.
+
+### Deliberately skipped
+- **Lenis smooth-scroll** — see library-choice note above.
+- A third/fourth sticky-curtain location — the brief asked for "1–2 places"; two were implemented, both on the homepage as suggested.
+
+No commits were made.
+
+---
+
+## 12. Pre-redesign cleanup (before branching for the tref-style redesign)
+
+Before committing the content-complete state, found and fixed two issues the round-4 image extraction missed:
+
+- **Price-sheet images mislabeled as photos**: `duville-avira-exterior-01/02.webp` and `riverdale-grand-exterior-01/02.webp` (carried over from the original Phase 1 WhatsApp match) turned out to be marketing price-sheet/payment-plan flyers (data tables, "New Home Deals" graphics), not building photography. Removed from both galleries and as cover images; repointed covers to `duville-avira-03-exterior-dusk.webp` and `riverdale-grand-04-exterior-towers.webp` (clean real exterior renders already added in round 4). Both projects still have 10+ real gallery images each.
+- **Codename NeverBefore's teaser images revealed an unconfirmed location**: the two teaser creatives added in round 4 (`codename-neverbefore-01/02`) are generic AI-generated lifestyle images (not actual property renders) and both read "Coming Soon in Mahalunge & New Kharadi" — a location never confirmed in the published text. Removed both; the project is back to its "Images Coming Soon" placeholder state.
+- **New fact confirmed**: 57 Avenue's own ad creatives (`57-avenue-01.webp`, `57-avenue-02.webp`) both independently show its MahaRERA number, **PR1260002503013** — added to `reraNumber` in config.js. These two images are legitimate branded exterior/interior renders (no price table), so they were kept.
+
+Build verified clean after these changes; `npm run build` passes, no 404s on the affected pages.

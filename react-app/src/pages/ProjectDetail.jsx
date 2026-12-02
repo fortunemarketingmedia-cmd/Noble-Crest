@@ -3,6 +3,7 @@ import { PROJECTS } from '../data/config'
 import PageHero from '../components/PageHero'
 import Cta from '../components/Cta'
 import Reveal from '../components/Reveal'
+import RevealImage from '../components/RevealImage'
 import useTitle from '../hooks/useTitle'
 
 export default function ProjectDetail() {
@@ -23,7 +24,7 @@ export default function ProjectDetail() {
 
     {project.mapLink && <section><div className="wrap"><div className="section-head"><span className="eyebrow">Location</span><h2>{project.location}</h2></div><a className="text-link" href={project.mapLink} target="_blank" rel="noopener noreferrer">View on Google Maps</a></div></section>}
 
-    {project.gallery?.length > 0 && <section className="cream"><div className="wrap"><div className="section-head"><span className="eyebrow">Gallery</span><h2>A closer look at {project.name}</h2></div><div className="gallery-grid">{project.gallery.map((item) => <Reveal key={item.src} className="gallery-item"><img src={item.src} alt={item.alt} loading="lazy" /></Reveal>)}</div></div></section>}
+    {project.gallery?.length > 0 && <section className="cream"><div className="wrap"><div className="section-head"><span className="eyebrow">Gallery</span><h2>A closer look at {project.name}</h2></div><div className="gallery-grid">{project.gallery.map((item, index) => <Reveal key={item.src} className="gallery-item" style={{ transitionDelay: `${(index % 6) * 70}ms` }}><RevealImage src={item.src} alt={item.alt} delay={(index % 6) * 0.06} /></Reveal>)}</div></div></section>}
 
     {project.videos?.length > 0 && <section><div className="wrap"><div className="section-head"><span className="eyebrow">Video</span><h2>See {project.name} in motion</h2></div><div className="video-grid">{project.videos.map((item) => <div className="video-card" key={item.src}><video controls preload="none" poster={item.poster} playsInline><source src={item.src} type="video/mp4" /></video></div>)}</div></div></section>}
 

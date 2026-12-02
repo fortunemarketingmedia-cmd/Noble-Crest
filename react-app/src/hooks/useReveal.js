@@ -20,7 +20,10 @@ export default function useReveal() {
       { threshold: 0.12 }
     )
     io.observe(el)
-    return () => io.disconnect()
+    // Safety net: if the observer never fires (an error elsewhere on the
+    // page, a browser quirk), don't leave content invisible forever.
+    const fallback = window.setTimeout(() => el.classList.add('in'), 2500)
+    return () => { io.disconnect(); window.clearTimeout(fallback) }
   }, [])
 
   return ref

@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Layout from './components/Layout'
 import { EnquireProvider } from './components/EnquireModal'
 import Home from './pages/Home'
@@ -16,27 +17,39 @@ import RentProjects from './pages/RentProjects'
 import LeaseProjects from './pages/LeaseProjects'
 
 export default function App() {
+  const location = useLocation()
+  const reduceMotion = useReducedMotion()
   return (
     <EnquireProvider>
       <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/commercial" element={<CommercialProjects />} />
-          <Route path="/projects/residential" element={<ResidentialProjects />} />
-          <Route path="/projects/sale" element={<SaleProjects />} />
-          <Route path="/projects/rent" element={<RentProjects />} />
-          <Route path="/projects/lease" element={<LeaseProjects />} />
-          <Route path="/projects/:category/:slug" element={<ProjectDetail />} />
-          <Route path="/contact-us" element={<Contact />} />
-          <Route path="/privacy-policy" element={<Legal type="privacy" />} />
-          <Route path="/terms-of-use" element={<Legal type="terms" />} />
-          <Route path="/website-disclaimer" element={<Legal type="disclaimer" />} />
-          <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+          >
+            <Routes location={location}>
+              <Route path="/" element={<Home />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/commercial" element={<CommercialProjects />} />
+              <Route path="/projects/residential" element={<ResidentialProjects />} />
+              <Route path="/projects/sale" element={<SaleProjects />} />
+              <Route path="/projects/rent" element={<RentProjects />} />
+              <Route path="/projects/lease" element={<LeaseProjects />} />
+              <Route path="/projects/:category/:slug" element={<ProjectDetail />} />
+              <Route path="/contact-us" element={<Contact />} />
+              <Route path="/privacy-policy" element={<Legal type="privacy" />} />
+              <Route path="/terms-of-use" element={<Legal type="terms" />} />
+              <Route path="/website-disclaimer" element={<Legal type="disclaimer" />} />
+              <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
       </Layout>
     </EnquireProvider>
   )

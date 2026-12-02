@@ -14,9 +14,12 @@ export default function Header() {
   }, [open])
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <div className="topbar"><div className="wrap"><span>Private real estate guidance across India &amp; Dubai</span><span>01 — Pune &nbsp; 02 — Mumbai &nbsp; 03 — Dubai</span></div></div>
+    <div className="topbar"><div className="wrap"><span>Private real estate guidance across India &amp; Dubai</span><p className="exp-tag"><b>NobelCrest</b> <span className="exp-by">Powered by</span> <b>eXp</b></p><span>01 — Pune &nbsp; 02 — Mumbai &nbsp; 03 — Dubai</span></div></div>
     <header className="nav"><div className="wrap nav-inner">
-      <Link className="brand-logo" to="/" onClick={close} aria-label="Nobelcrest Properties home"><img src="/nobelcrest-logo.png" alt="Nobelcrest Properties LLP" /></Link>
+      <div className="brand-group">
+        <Link className="brand-logo" to="/" onClick={close} aria-label="Nobelcrest Properties home"><img src="/nobelcrest-logo.png" alt="Nobelcrest Properties LLP" /></Link>
+        <p className="exp-tag mobile-only"><b>NobelCrest</b> <span className="exp-by">Powered by</span> <b>eXp</b></p>
+      </div>
       <button className="burger" aria-expanded={open} aria-label="Toggle navigation" onClick={() => setOpen(!open)}><span /><span /></button>
       <nav className={open ? 'open' : ''} aria-label="Main navigation"><ul>
         {NAV_ITEMS.map((item) => <li className={item.label === 'Projects' ? 'has-menu' : ''} key={item.to}>
