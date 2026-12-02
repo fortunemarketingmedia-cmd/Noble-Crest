@@ -1,3 +1,7 @@
+const mapsLink = (address) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+
+const INDIA_ADDRESS_ONELINE = 'NobelCrest Properties LLP, Office No. 205, 2nd Floor, Solitaire Business Hub, West Avenue, Kalyani Nagar, Pune, Maharashtra – 411006'
+
 export const COMPANY = {
   name: 'Nobelcrest Properties LLP',
   contactPerson: 'Saloni Birla',
@@ -7,8 +11,10 @@ export const COMPANY = {
   siteUrl: import.meta.env.VITE_SITE_URL || '',
   enquiryEndpoint: import.meta.env.VITE_ENQUIRY_ENDPOINT || '',
   whatsapp: import.meta.env.VITE_WHATSAPP || '',
-  email: import.meta.env.VITE_EMAIL || '',
-  indiaAddress: import.meta.env.VITE_INDIA_ADDRESS || 'Solitaire Business Hub, 2nd Floor, Office No. 205, Kalyani Nagar, Pune.',
+  email: import.meta.env.VITE_EMAIL || 'contact@nobelcrestproperties.com',
+  salesEmail: import.meta.env.VITE_SALES_EMAIL || 'sales@nobelcrestproperties.com',
+  indiaAddress: import.meta.env.VITE_INDIA_ADDRESS || 'NobelCrest Properties LLP\nOffice No. 205, 2nd Floor, Solitaire Business Hub, West Avenue, Kalyani Nagar, Pune, Maharashtra – 411006.\nLandmark: Above Porsche Showroom.',
+  mapsUrl: mapsLink(INDIA_ADDRESS_ONELINE),
   dubaiAddress: import.meta.env.VITE_DUBAI_ADDRESS || '',
   businessHours: import.meta.env.VITE_BUSINESS_HOURS || '',
   ga4Id: import.meta.env.VITE_GA4_ID || '',
@@ -209,7 +215,7 @@ export const PROJECTS = [
     heroImage: `${proj('trump-towers-pune')}/trump-towers-exterior-01.webp`,
     overviewTitle: 'Ultra-luxury residences, ready to move in',
     overview: 'Trump Towers Pune is an ultra-luxury residential development by Panchshil Realty in Kalyani Nagar, Pune, comprising two towers with only 46 residences in total — one residence per floor. Each 5.5 BHK home offers private elevator access and 360-degree views, with interiors designed by Matteo Nunziati. The project is ready to move in.',
-    features: ['Only 46 residences across 2 towers', 'One residence per floor', 'Private elevator access', '360° views', 'Interiors by Matteo Nunziati'],
+    features: ['Only 46 residences across 2 towers', 'One residence per floor', 'Private elevator access', '360° views', 'Interiors by Matteo Nunziati', 'World-class amenities and concierge services'],
     facts: {
       Developer: 'Panchshil Realty',
       Status: 'Ready to Move In',
@@ -251,6 +257,7 @@ export const PROJECTS = [
     },
     reraNumber: '',
     reraQr: '',
+    amenitiesList: ['Swimming Pool', 'Fully Equipped Gym', 'Yoga & Meditation Studio', 'Basketball Court', 'Cricket Court', 'Futsal Court', 'Tennis Court', 'Multipurpose / Occasion Hall', 'Indoor Recreation & Social Zones'],
     gallery: [
       { src: `${proj('yoo-villas')}/yoo-villas-amenity-01.webp`, alt: 'Amenity render at Yoo Villas, Kharadi, Pune' },
       { src: `${proj('yoo-villas')}/yoo-villas-amenity-02.webp`, alt: 'Clubhouse render at Yoo Villas' },
@@ -284,9 +291,12 @@ export const PROJECTS = [
       Scale: '17 acres, 6 towers, 19 floors, 228 units',
       Configuration: '4.5 BHK (from ~4,000 sq ft carpet)',
       'Price (indicative)': '₹12 Cr onwards',
+      'Car Parking': '3 spaces',
     },
     reraNumber: '',
     reraQr: '',
+    amenitiesList: ['5-acre preserved rainforest with a walking trail', 'Adult and kids’ pool with pool lounge area', 'Branded spa with 11 rooms by Tattva', 'Fitness Centre', 'Indoor Games', 'Yoga Room'],
+    specifications: ['Facade: ACP (Aluminium Composite Panels) + Glass', 'Structure: Basement + Ground + Podium + 19 floors'],
     gallery: [
       { src: `${proj('yoo-pune')}/yoo-pune-exterior-01.webp`, alt: 'Exterior view of Yoo Pune, Magarpatta' },
       { src: `${proj('yoo-pune')}/yoo-pune-02.webp`, alt: 'Amenity view at Yoo Pune' },
@@ -355,6 +365,23 @@ export const PROJECTS = [
     },
     reraNumber: 'P52100034877',
     reraQr: '',
+    specifications: ['3 lifts'],
+    mapLink: 'https://maps.app.goo.gl/ij6A5Np4u1c8Qanv6?g_st=aw',
+    pricingTable: [
+      { config: 'Tower B1/B2/B3 — 3 BHK (City View)', area: '1,085 sq ft', price: '₹1.79 Cr onwards' },
+      { config: 'Tower B1/B2/B3 — 3 BHK (City View)', area: '1,139 sq ft', price: '₹1.80 Cr onwards' },
+      { config: 'Tower B1/B2/B3 — 3 BHK (River View)', area: '1,191 sq ft', price: '₹2.12 Cr onwards' },
+      { config: 'Tower B1/B2/B3 — 3 BHK (River View)', area: '1,417 sq ft', price: '₹2.52 Cr onwards' },
+      { config: 'Tower B1/B2/B3 — 3 BHK (River View, Refuge Floor)', area: '1,195 sq ft', price: '₹1.93 Cr onwards' },
+      { config: 'Tower B1/B2/B3 — 3 BHK (River View, Refuge Floor)', area: '1,215 sq ft', price: '₹1.96 Cr onwards' },
+      { config: 'Tower B4 — 3 BHK (City View)', area: '1,144 sq ft', price: '₹1.77 Cr onwards' },
+      { config: 'Tower B4 — 3 BHK (City View)', area: '1,230 sq ft', price: '₹1.93 Cr onwards' },
+      { config: 'Tower B4 — 3 BHK (River View)', area: '1,246 sq ft', price: '₹2.08 Cr onwards' },
+      { config: 'Tower B4 — 3 BHK (River View)', area: '1,505 sq ft', price: '₹2.62 Cr onwards' },
+      { config: 'Tower B4 — 3 BHK (River View)', area: '1,577 sq ft', price: '₹2.74 Cr onwards' },
+      { config: 'Tower B4 — 3 BHK (River View, Refuge Floor)', area: '1,267 sq ft', price: '₹1.98 Cr onwards' },
+      { config: 'Tower B4 — 3 BHK (River View, Refuge Floor)', area: '1,318 sq ft', price: '₹2.06 Cr onwards' },
+    ],
     gallery: [
       { src: `${proj('riverdale-grand')}/riverdale-grand-exterior-01.webp`, alt: 'Exterior view of Riverdale Grand, Kharadi, Pune' },
       { src: `${proj('riverdale-grand')}/riverdale-grand-exterior-02.webp`, alt: 'Exterior view of Riverdale Grand towers' },
@@ -388,9 +415,11 @@ export const PROJECTS = [
       'Configuration (3 BHK Imperia)': '1,443 sq ft, ₹2.49 Cr+',
       'Configuration (3 BHK Luxe)': '1,606 sq ft, ₹2.77 Cr+',
       'Configuration (4 BHK Premium)': '2,116 sq ft, ₹3.72 Cr+',
+      'Payment Plan': '25/25/25/20/5% — pay just 25% per year (limited period offer)',
     },
     reraNumber: 'PM1260002601985',
     reraQr: '',
+    mapLink: 'https://maps.app.goo.gl/ebqorfxrVEGvVhQp6?g_st=aw',
     gallery: [
       { src: `${proj('duville-avira')}/duville-avira-exterior-01.webp`, alt: 'Exterior view of Duville Avira, Mundhwa, Pune' },
       { src: `${proj('duville-avira')}/duville-avira-exterior-02.webp`, alt: 'Exterior view of Duville Avira tower' },
@@ -413,18 +442,23 @@ export const PROJECTS = [
     description: 'A residential development by Mahindra Lifespace Developers in Wagholi, Pune, offering 2, 3 and 4 BHK apartments with butterfly layouts.',
     heroImage: `${proj('mahindra-ivylush')}/mahindra-ivylush-coming-soon.svg`,
     overviewTitle: 'Butterfly-layout homes by Mahindra Lifespace',
-    overview: 'Mahindra Ivylush is a residential development by Mahindra Lifespace Developers at Kharadi Annex, Sector R-14, within an integrated township in Village Wagholi, Pune. The project (previously marketed as Mahindra Codename Crown) offers 2, 3 and 4 BHK apartments with butterfly layouts, walk-in wardrobes and terrace decks, across two clubhouses with over 60% open space.',
-    features: ['Butterfly layouts', 'Walk-in wardrobes', 'Terrace decks', 'Two clubhouses', '60%+ open space'],
+    overview: 'Mahindra Ivylush is a residential development by Mahindra Lifespace Developers at Kharadi Annex, Sector R-14, within an integrated township in Village Wagholi, Pune. The project (previously marketed as Mahindra Codename Crown) offers 2, 3 and 4 BHK apartments with butterfly layouts, walk-in wardrobes and terrace decks, across two clubhouses with over 60% open space. The project is marketed under the tagline “Home of Positive Energy.”',
+    features: ['Butterfly layouts', 'Walk-in wardrobes', 'Terrace decks', 'Cross-ventilated rooms', 'Two clubhouses', '60%+ open space'],
     facts: {
       Developer: 'Mahindra Lifespace Developers',
       Location: 'Kharadi Annex, Sector R-14, Village Wagholi, Pune 412207',
       Configurations: '2 BHK (770/870 sq ft), 3 BHK (1,115/1,237 sq ft), 4 BHK (1,600 sq ft)',
+      'Starting Price': '₹1.17 Cr (all inclusive)',
+      'Pricing Note': 'Includes 2 years of maintenance for society & township and corpus fund contribution; floor rise and PLC charges apply over and above.',
     },
     reraNumber: 'Tower A&B: P52100055161 · Tower E: P52100055162 · Tower C&D: P52100078592',
     reraQr: '',
+    pricingTable: [
+      { config: '4 BHK Grande', area: '1,598.67 sq ft', price: '₹2.49 Cr onwards' },
+    ],
     gallery: [],
     videos: [{ src: `${proj('mahindra-ivylush')}/mahindra-ivylush-video-01.mp4`, poster: `${proj('mahindra-ivylush')}/mahindra-ivylush-video-01-poster.jpg` }],
-    floorPlans: [],
+    floorPlans: [{ label: '4 BHK Cost Sheet', file: `${proj('mahindra-ivylush')}/mahindra-ivylush-4bhk-cost-sheet.pdf` }],
   },
   {
     slug: 'nyati-evoque',
@@ -448,6 +482,8 @@ export const PROJECTS = [
     },
     reraNumber: '',
     reraQr: '',
+    amenitiesList: ['4 lifts per tower', '3 levels of state-of-the-art amenities for all age groups'],
+    mapLink: mapsLink('Nyati Evoque, Kalyani Nagar, Pune'),
     gallery: [],
     videos: [{ src: `${proj('nyati-evoque')}/nyati-evoque-video-01.mp4`, poster: `${proj('nyati-evoque')}/nyati-evoque-video-01-poster.jpg` }],
     floorPlans: [

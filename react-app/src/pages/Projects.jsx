@@ -48,8 +48,8 @@ const REQUIREMENT_CATEGORIES = [
 
 export default function Projects() {
   useTitle(
-    'Properties & Projects in Mumbai, Pune & Dubai | Nobelcrest',
-    'Explore residential and commercial property opportunities for sale, rent and lease across Mumbai, Pune and Dubai with Nobelcrest Properties.',
+    'Properties & Projects in Pune, Mumbai & Dubai | Nobelcrest',
+    'Explore residential and commercial property opportunities for sale, rent and lease across Pune, Mumbai and Dubai with Nobelcrest Properties.',
     [{
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -61,7 +61,7 @@ export default function Projects() {
   )
 
   return <>
-    <PageHero title="Explore Property with Greater Clarity" sub="Begin with the type of property you need or the transaction you have in mind across Mumbai, Pune and Dubai." img={IMG.home2} crumb="Projects" />
+    <PageHero title="Explore Property with Greater Clarity" sub="Begin with the type of property you need or the transaction you have in mind across Pune, Mumbai and Dubai." img={IMG.home2} crumb="Projects" />
 
     <section className="projects-overview-intro"><div className="wrap projects-overview-heading">
       <div><span className="eyebrow">Our Property Portfolio</span><h2>Every requirement has a different starting point.</h2></div>
@@ -95,8 +95,8 @@ export default function Projects() {
     <section className="projects-market-band"><div className="wrap projects-market-layout">
       <div><span className="eyebrow">Markets We Serve</span><h2>Local context across three important property markets.</h2></div>
       <div className="projects-market-list">
-        <div><span>01</span><h3>Mumbai</h3><p>Residential and commercial requirements across India’s leading property market.</p></div>
-        <div><span>02</span><h3>Pune</h3><p>Homes, investments and business spaces across a fast-evolving urban market.</p></div>
+        <div><span>01</span><h3>Pune</h3><p>Homes, investments and business spaces across a fast-evolving urban market.</p></div>
+        <div><span>02</span><h3>Mumbai</h3><p>Residential and commercial requirements across India’s leading property market.</p></div>
         <div><span>03</span><h3>Dubai</h3><p>Selected residential and commercial opportunities supported by UAE market experience.</p></div>
       </div>
     </div></section>

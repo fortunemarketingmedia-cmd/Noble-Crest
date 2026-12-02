@@ -14,7 +14,7 @@ export default function Header() {
   }, [open])
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <div className="topbar"><div className="wrap"><span>Private real estate guidance across India &amp; Dubai</span><span>01 — Mumbai &nbsp; 02 — Pune &nbsp; 03 — Dubai</span></div></div>
+    <div className="topbar"><div className="wrap"><span>Private real estate guidance across India &amp; Dubai</span><span>01 — Pune &nbsp; 02 — Mumbai &nbsp; 03 — Dubai</span></div></div>
     <header className="nav"><div className="wrap nav-inner">
       <Link className="brand-logo" to="/" onClick={close} aria-label="Nobelcrest Properties home"><img src="/nobelcrest-logo.png" alt="Nobelcrest Properties LLP" /></Link>
       <button className="burger" aria-expanded={open} aria-label="Toggle navigation" onClick={() => setOpen(!open)}><span /><span /></button>

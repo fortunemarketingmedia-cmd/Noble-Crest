@@ -423,3 +423,67 @@ Double-check welcome — these are genuinely identical files (same bytes), not j
 1. Decide on `godrej-ivara-brochure.pdf` (15.67MB) — keep on-site or move to Google Drive.
 2. A publishable (non-internal-use) version of the Mahindra Ivylush brochure, if you want one on the site.
 3. Everything still outstanding from §8 (RERA numbers, cover photos, 57 Avenue's address, etc.).
+
+---
+
+## 10. Round 3 — content audit, bios, branding, project detail expansion
+
+Source material for this round: `IMG_2265.pdf` (42-page WhatsApp screenshots with full project configs/pricing/specs, found directly in `~/Downloads` rather than a `new-from-client` subfolder), `Dr. Panjab Kathe Sir – Institutional Profile.pdf`, and an inline-pasted "Powered by eXp" logo (saved to `react-app/public/exp-logo.png`, 270×138px — genuinely low-res, flag to client for a better version).
+
+**1. Wording** — Per your clarification, changed **only** the Home page hero ("Property guidance" → "Property Consultant / without the noise."). Every other "Guidance" occurrence (topbar, footer, AboutUs, Services, the `SERVICES` list titles "India Property Guidance"/"Dubai Real Estate Guidance", `projectCategories.js`) was deliberately left unchanged, as scoped.
+
+**2. Branding** — Added a compact "**NobelCrest** Powered by **eXp**" lockup with the eXp logo to the footer (`Footer.jsx`), set on a small white chip since the source logo has no transparency. Left the header/topbar untouched to avoid crowding it.
+
+**3/4. Emails & address** — Added `contact@nobelcrestproperties.com` and `sales@nobelcrestproperties.com` as `mailto:` links, and the exact office address block you gave, to both the footer and Contact page. Added a Google Maps search link (`COMPANY.mapsUrl` in `config.js`) next to the address in both places, since no exact pin was supplied.
+
+**5. City order** — Changed to Pune → Mumbai → Dubai everywhere: header topbar, footer, the property search and Contact market dropdowns, the Projects page "Markets We Serve" band, and every "Mumbai, Pune and/& Dubai" text phrase across `data/site.js`, `projectCategories.js`, `Home.jsx`, `Services.jsx`, `AboutUs.jsx` and `Projects.jsx` (meta titles, meta descriptions, hero text, body copy).
+
+**6. Social links** — Re-confirmed: no real NobelCrest social profile exists anywhere in the client files. No "Connect with us" section was added.
+
+**7. Team bio popups** — Built a new `BioModal.jsx` component (same overlay/close pattern as the existing enquiry modal — Esc, outside-click, scrolls internally on mobile). Every leadership card on the About page is now clickable and opens a popup with name, designation, full bio and a "Key Associations"/"Key Strengths" list. Dr. Panjab Kathe's bio was replaced with the real text drafted from his institutional profile (Director role, 8 diagnostic centres, the Panjabrao Kathe Foundation, the two colleges, Rotary Club presidency — the Gomata Project was excluded as instructed). Ayesha's designation was already the exact text you confirmed; the draft "pre-launch confirmation" note on the About page was removed. No photos exist for any of the three leaders yet (flagged below) — the popup falls back to the same initials-in-a-circle treatment used elsewhere on the site.
+
+**8. Project detail — new facts and sections** — Extended `ProjectDetail.jsx` with four new optional sections (Configurations & Pricing table, Amenities, Specifications, Location/map link), each rendering only when a project has that data. New facts added after reading all 42 screenshot pages directly:
+   - **Nyati Evoque**: "4 lifts per tower", "3 levels of amenities for all age groups" (Amenities section) + a Google Maps search link.
+   - **Mahindra Ivylush**: starting price ₹1.17 Cr (all inclusive), tagline "Home of Positive Energy", "Cross-ventilated rooms" added to features, a pricing note on maintenance/corpus-fund/PLC charges, and a `pricingTable` row for "4 BHK Grande — 1,598.67 sq ft — ₹2.49 Cr onwards". The "4 BHK Cost Sheet.pdf" (previously UNSURE between this project and Duville Avira) was re-read directly — it is a clean, non-confidential cost sheet — and is now a download on this project's page, as you confirmed.
+   - **Duville Avira**: exact Google Maps link, and the "25/25/25/20/5%, pay just 25% per year" payment plan as a new fact. Existing configuration figures were left untouched.
+   - **Riverdale Grand**: a full 13-row Configurations & Pricing table built directly from the per-unit pricing screenshots (Tower B1/B2/B3 and B4, City View vs River View, including Refuge Floor units), "3 lifts" added to specifications, and the exact Google Maps link. The map's own auto-generated title says "Shivane, Pune" while every other source says Kharadi — treated as a mislabeled pin per your confirmation; the published location stays "Kharadi, Pune".
+   - **Yoo Villas**: full clubhouse amenities list (Basketball/Cricket/Futsal/Tennis courts, Yoga & Meditation Studio, Multipurpose Hall, Indoor Recreation & Social Zones).
+   - **Yoo Pune**: "3 car parking spaces" fact, amenities list (rainforest trail, pools, Tattva spa, fitness centre, indoor games, yoga room), and facade/structure specifications.
+   - **Trump Towers Pune**: added "World-class amenities and concierge services" to features.
+   - Godrej Ivara, VTP Aurelia, Kumar 47 East, Majestique Evolvus, 57 Avenue and The One at Purva Atmosphere: re-checked against all 42 pages, no material new facts beyond what Phase 1/2 already captured.
+   - No internal broker chatter (pitching instructions, commission talk) was published — excluded as found.
+
+**9. Back button** — Added a reliable `← Back` link (not browser-history-dependent) to the top of every project detail page, going to that category's listing page. Added via a new optional `backTo` prop on the shared `PageHero` component, so no other page using it was affected.
+
+**10. Legal pages** — Removed every visible "this is a draft, review before launch" sentence from Privacy Policy, Terms of Use and Website Disclaimer (per your choice, the substantive policy text itself was left as-is, not rewritten). The "Final review required" section in Terms of Use was removed entirely since it was 100% draft commentary.
+
+**11. Home page demo cards** — Replaced the 3 fake "demo preview" listings with 3 real featured projects (Trump Towers Pune, VTP Aurelia, Yoo Pune — chosen for strong real photography and some price-tier variety), pulled live from `PROJECTS` in `config.js` so they can never drift out of sync. All "demo"/"demonstration content" labeling was removed.
+
+**12. Cover images** — Re-checked the 42-page screenshots and the client media folder again for Godrej Ivara, Codename NeverBefore, Mahindra Ivylush and Nyati Evoque: still no usable real photo (only tiny low-res WhatsApp link-preview thumbnails). Their "Images Coming Soon" placeholders are unchanged.
+
+**13. Brochure downloads** — Verified every download link across all 14 pages resolves with no 404s (scripted HEAD-request check, same method as prior rounds) — see Verification below.
+
+### Dummy-content sweep (repeat check)
+Re-scanned the whole `react-app/src` after this round's changes: no lorem ipsum, "TODO", `href="#"` social icons, or leftover draft/demo text remain. (The CSS classes `.confirmation-note`, `.legal-notice` and `.strengths` are now unused since the JSX that referenced them was removed or refactored — harmless dead CSS, not user-visible, left in place rather than risk an unrelated cleanup.)
+
+### Verification performed
+- `npm run build` passes clean after every round of edits in this session.
+- All 14 published project pages re-checked end-to-end (desktop + mobile 375px): every image/video/poster/download link HEAD-requested — **zero 404s**, and every asset still belongs only to its own project.
+- Confirmed the new Configurations & Pricing table scrolls horizontally on mobile instead of being clipped (fixed a `display:block` table-layout bug during testing).
+- Confirmed the bio popup opens, closes on Escape and outside-click, and scrolls internally; confirmed the "Key Associations"/"Key Strengths" sections only render for the two leaders who have them.
+- Confirmed Purva Emerald Bay still correctly shows as unpublished.
+- Confirmed the RERA block, cards and new project-detail sections all still hide cleanly when their data is empty.
+- No console errors on any page checked.
+
+### Still need from the client (consolidated, replaces the list above)
+1. `godrej-ivara-brochure.pdf` (15.67MB) — keep on-site or move to Google Drive.
+2. A publishable (non-internal-use) version of the Mahindra Ivylush main brochure.
+3. A higher-resolution or SVG version of the "Powered by eXp" logo (current one is 270×138px).
+4. Real NobelCrest social media links (Instagram/Facebook/LinkedIn/YouTube), if they want a "Connect with us" section.
+5. Photos of Dr. Panjab Kathe, Ayub Khan and Ayesha Ayub Khan Pathan for their bio popups.
+6. Real cover photos for Godrej Ivara, Codename NeverBefore, Mahindra Ivylush and Nyati Evoque — still none found.
+7. Location, pricing, configuration and RERA details for Codename NeverBefore (still just a teaser).
+8. RERA numbers for Godrej Ivara and Nyati Evoque; confirmed street address for 57 Avenue.
+9. A proper info sheet for Purva Emerald Bay if they want it published.
+
+No commits were made — all changes are in the working tree for review.

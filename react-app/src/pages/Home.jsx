@@ -5,14 +5,18 @@ import Cta from '../components/Cta'
 import PropertySearch from '../components/PropertySearch'
 import { EnquireLink } from '../components/EnquireModal'
 import { HOME_FAQS, MARKET_CARDS, SERVICES, LEADERS } from '../data/site'
+import { PROJECTS } from '../data/config'
 import { IMG } from '../data/images'
 import useTitle from '../hooks/useTitle'
 
-const PREVIEW_PROPERTIES = [
-  { title: 'Waterfront Residence', market: 'Dubai', meta: 'Residential · Sale', image: IMG.home2, route: '/projects/residential' },
-  { title: 'Urban Family Home', market: 'Pune', meta: 'Residential · Rent', image: IMG.villa, route: '/projects/rent' },
-  { title: 'Business District Office', market: 'Mumbai', meta: 'Commercial · Lease', image: IMG.office, route: '/projects/lease' },
-]
+const FEATURED_SLUGS = ['trump-towers-pune', 'vtp-aurelia', 'yoo-pune']
+const FEATURED_PROPERTIES = FEATURED_SLUGS.map((slug) => PROJECTS.find((project) => project.slug === slug)).filter(Boolean).map((project) => ({
+  title: project.name,
+  market: project.city,
+  meta: `${project.propertyType[0].toUpperCase()}${project.propertyType.slice(1)} · ${project.requirement[0].toUpperCase()}${project.requirement.slice(1)}`,
+  image: project.image,
+  route: `/projects/${project.propertyType}/${project.slug}`,
+}))
 
 const JOURNEY = [
   ['01', 'Define', 'Clarify the market, purpose, property type, budget and timing behind the requirement.'],
@@ -22,27 +26,27 @@ const JOURNEY = [
 ]
 
 export default function Home() {
-  useTitle('Nobelcrest Properties | Real Estate Consultancy in India & Dubai', 'Explore residential and commercial real estate opportunities across Mumbai, Pune and Dubai. Pune enquiries also include industrial property and land.', [
-    { '@context': 'https://schema.org', '@type': 'Organization', name: 'Nobelcrest Properties LLP', url: window.location.origin, description: 'Relationship-driven real estate consultancy serving residential and commercial property requirements across India and Dubai, with Pune support for industrial property and land.', areaServed: ['Mumbai', 'Pune', 'Dubai'] },
+  useTitle('Nobelcrest Properties | Real Estate Consultancy in India & Dubai', 'Explore residential and commercial real estate opportunities across Pune, Mumbai and Dubai. Pune enquiries also include industrial property and land.', [
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'Nobelcrest Properties LLP', url: window.location.origin, description: 'Relationship-driven real estate consultancy serving residential and commercial property requirements across India and Dubai, with Pune support for industrial property and land.', areaServed: ['Pune', 'Mumbai', 'Dubai'] },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Nobelcrest Properties LLP', url: window.location.origin },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HOME_FAQS.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
   ])
   return <>
     <div className="home-hero hero-modern" style={{ backgroundImage: `url(${IMG.glass})` }}>
       <div className="hero-grain" />
-      <div className="wrap hero-copy"><div className="hero-serial"><span>NCP</span><i /> <span>IND · UAE</span></div><p className="hero-kicker">A considered approach to real estate</p><h1><span>Property guidance</span><em>without the noise.</em></h1><p>Nobelcrest helps clients navigate residential and commercial opportunities across Mumbai, Pune and Dubai. In Pune, our enquiries also cover industrial property and land.</p><div className="actions"><Link className="btn" to="/projects">Explore Opportunities</Link><EnquireLink className="btn ghost">Begin a Conversation</EnquireLink></div></div>
+      <div className="wrap hero-copy"><div className="hero-serial"><span>NCP</span><i /> <span>IND · UAE</span></div><p className="hero-kicker">A considered approach to real estate</p><h1><span>Property Consultant</span><em>without the noise.</em></h1><p>Nobelcrest helps clients navigate residential and commercial opportunities across Pune, Mumbai and Dubai. In Pune, our enquiries also cover industrial property and land.</p><div className="actions"><Link className="btn" to="/projects">Explore Opportunities</Link><EnquireLink className="btn ghost">Begin a Conversation</EnquireLink></div></div>
       <div className="hero-side-note"><span>Scroll to discover</span><i /></div>
     </div>
     <div className="search-shell"><div className="wrap"><PropertySearch /></div></div>
 
-    <div className="brand-marquee" aria-hidden="true"><div><span>Residential</span><i>✦</i><span>Commercial</span><i>✦</i><span>Mumbai</span><i>✦</i><span>Pune</span><i>✦</i><span>Dubai</span><i>✦</i><span>Buy</span><i>✦</i><span>Sell</span><i>✦</i><span>Rent</span><i>✦</i><span>Lease</span><i>✦</i><span>Residential</span><i>✦</i><span>Commercial</span></div></div>
+    <div className="brand-marquee" aria-hidden="true"><div><span>Residential</span><i>✦</i><span>Commercial</span><i>✦</i><span>Pune</span><i>✦</i><span>Mumbai</span><i>✦</i><span>Dubai</span><i>✦</i><span>Buy</span><i>✦</i><span>Sell</span><i>✦</i><span>Rent</span><i>✦</i><span>Lease</span><i>✦</i><span>Residential</span><i>✦</i><span>Commercial</span></div></div>
 
     <section className="intro-statement"><div className="wrap editorial-split">
       <Reveal><span className="eyebrow">Nobelcrest Properties LLP</span><h2>Clarity starts with your requirement.</h2></Reveal>
       <Reveal><p className="lead">Property decisions are rarely one-size-fits-all. Location, purpose, budget, timing and long-term plans all matter.</p><p>Nobelcrest brings these factors together to help clients evaluate opportunities with greater clarity. We understand the requirement, present relevant options and coordinate the conversation professionally from enquiry onward.</p><Link className="text-link" to="/about-us">Discover our approach</Link></Reveal>
     </div></section>
 
-    <section className="preview-section"><div className="wrap"><div className="section-head row-head"><div><span className="eyebrow">Property Experience Preview</span><h2>A more composed way to discover.</h2><p>These demonstration cards show how verified property inventory will be presented once supplied.</p></div><Link className="text-link" to="/projects">Open property explorer</Link></div><div className="preview-grid">{PREVIEW_PROPERTIES.map((property, index) => <Reveal as={Link} to={property.route} className={`preview-card preview-${index + 1}`} key={property.title}><div className="preview-image"><img src={property.image} alt={`${property.title} interface preview`} loading="lazy" /><span>Demo preview</span></div><div className="preview-copy"><p>{property.market}</p><h3>{property.title}</h3><div><span>{property.meta}</span><b>Explore category ↗</b></div></div></Reveal>)}</div><p className="demo-disclaimer">Demonstration content only. These are not published properties or offers.</p></div></section>
+    <section className="preview-section"><div className="wrap"><div className="section-head row-head"><div><span className="eyebrow">Featured Projects</span><h2>A more composed way to discover.</h2><p>A look at verified residential developments currently available through Nobelcrest.</p></div><Link className="text-link" to="/projects">Open property explorer</Link></div><div className="preview-grid">{FEATURED_PROPERTIES.map((property, index) => <Reveal as={Link} to={property.route} className={`preview-card preview-${index + 1}`} key={property.title}><div className="preview-image"><img src={property.image} alt={`${property.title}, ${property.market}`} loading="lazy" /></div><div className="preview-copy"><p>{property.market}</p><h3>{property.title}</h3><div><span>{property.meta}</span><b>View Details ↗</b></div></div></Reveal>)}</div></div></section>
 
     <section className="markets-section market-editorial"><div className="wrap"><div className="section-head"><span className="eyebrow">Our Markets</span><h2>Two markets.<br /><em>One point of view.</em></h2></div><div className="market-grid">{MARKET_CARDS.map((market, index) => <Reveal className="market-card" key={market.title}><img src={market.image} alt={`${market.title} real estate market`} /><div className="market-number">0{index + 1}</div><div className="market-content"><span>{index === 0 ? 'Maharashtra' : 'United Arab Emirates'}</span><h3>{market.title}</h3><p>{market.detail}</p><Link to={`/contact-us?category=${market.title.toLowerCase()}`}>Discuss this market ↗</Link></div></Reveal>)}</div></div></section>
 
@@ -50,7 +54,7 @@ export default function Home() {
 
     <section className="services-modern"><div className="wrap"><div className="section-head row-head"><div><span className="eyebrow">How We Help</span><h2>Expertise for every side of the move.</h2></div><Link className="text-link" to="/services">View all services</Link></div><div className="service-list-modern">{SERVICES.slice(0, 6).map(([title, copy], index) => <Reveal as={Link} to="/services" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p><i>↗</i></Reveal>)}</div></div></section>
 
-    <section className="dark-section why-modern"><div className="wrap"><div className="why-title"><span className="eyebrow">Why Nobelcrest</span><h2>A relationship-led advisory, designed around better decisions.</h2></div><div className="why-grid"><Reveal><strong>01</strong><h3>Context first</h3><p>We begin with the purpose and priorities behind the requirement—not the first available listing.</p></Reveal><Reveal><strong>02</strong><h3>Verified detail</h3><p>Property information is published and circulated only when it has been checked against supplied sources.</p></Reveal><Reveal><strong>03</strong><h3>Cross-market perspective</h3><p>Experience across India and the UAE supports clearer conversations across Mumbai, Pune and Dubai.</p></Reveal><Reveal><strong>04</strong><h3>One professional connection</h3><p>From initial enquiry to coordinated next steps, communication stays structured and personal.</p></Reveal></div></div></section>
+    <section className="dark-section why-modern"><div className="wrap"><div className="why-title"><span className="eyebrow">Why Nobelcrest</span><h2>A relationship-led advisory, designed around better decisions.</h2></div><div className="why-grid"><Reveal><strong>01</strong><h3>Context first</h3><p>We begin with the purpose and priorities behind the requirement—not the first available listing.</p></Reveal><Reveal><strong>02</strong><h3>Verified detail</h3><p>Property information is published and circulated only when it has been checked against supplied sources.</p></Reveal><Reveal><strong>03</strong><h3>Cross-market perspective</h3><p>Experience across India and the UAE supports clearer conversations across Pune, Mumbai and Dubai.</p></Reveal><Reveal><strong>04</strong><h3>One professional connection</h3><p>From initial enquiry to coordinated next steps, communication stays structured and personal.</p></Reveal></div></div></section>
 
     <section className="leadership-section"><div className="wrap"><div className="section-head row-head"><div><span className="eyebrow">Leadership</span><h2>Experience behind every conversation.</h2></div><Link className="text-link" to="/about-us">Meet our team</Link></div><div className="leadership-preview">{LEADERS.map((person, index) => <Reveal key={person.name}><div className="leader-initial">{person.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</div><span>0{index + 1}</span><p>{person.role}</p><h3>{person.name}</h3><strong>{person.experience}</strong></Reveal>)}</div></div></section>
 
