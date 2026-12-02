@@ -359,3 +359,67 @@ Three projects (Godrej Ivara, Codename NeverBefore, Mahindra Ivylush, Nyati Evoq
 - A proper info sheet for Purva Emerald Bay if the client wants it published.
 
 No commits were made — all changes are in the working tree for your review.
+
+---
+
+## 9. Post-review fixes (round 2)
+
+Applied after your Phase 2 review. `public/projects/` went from **~452MB to ~219MB**. Nothing committed yet.
+
+### Brochure compression (ghostscript, `/ebook` or `/screen` quality, visually spot-checked after compression)
+
+| File | Before | After | Notes |
+|---|---|---|---|
+| `trump-towers-presenter.pdf` | 47.7 MB | 7.9 MB | |
+| `duville-avira-brochure.pdf` | 47.4 MB | 4.1 MB | |
+| `mahindra-ivylush-brochure.pdf` | 65.5 MB | **removed entirely** | The PDF itself carries the footer "This document is for internal use only. Please do not forward, copy or redistribute." on every page — not caught in the Phase 1 content review. It cannot be published; removed from `public/` and from the project's downloads. **Need a public-facing version from the client.** |
+| `kumar-47-east-sales-presenter.pptx` (43 MB) | — | **4.2 MB PDF** | Converted PPTX → PDF (via Keynote, since LibreOffice wasn't installed and the download was large) then compressed; scanned for the same internal-use language — clean. |
+| `vtp-aurelia-flipchart.pdf` | 27.1 MB | 13.1 MB | Vector/photo-heavy; this is the best size achievable without visibly degrading the renders. Under 15MB, kept on-site. |
+| `duville-avira-floor-plan.pdf` | 15.0 MB | 1.1 MB | |
+| `57-avenue-brochure.pdf` | 12.0 MB | 1.8 MB | |
+| `the-one-purva-atmosphere-brochure.pdf` | 10.8 MB | 6.0 MB | |
+| `riverdale-grand-brochure.pdf` | 10.8 MB | 9.9 MB | |
+| `riverdale-grand-floor-plan.pdf` | 4.3 MB | 0.6 MB | |
+| `yoo-pune-brochure.pdf` | 6.0 MB | 5.9 MB | |
+| `kumar-47-east-typical-floor-plan.pdf` | 187 KB | 105 KB | |
+| `majestique-evolvus-overview.pdf` | 114 KB | 96 KB | |
+| `nyati-evoque` × 4 unit PDFs | ~539 KB each | ~196 KB each | |
+| `yoo-villas-brochure.pdf` | 7.3 MB | unchanged | Already under 10MB target |
+| `godrej-ivara-brochure.pdf` | 14.9 MiB / **15.67 MB** | unchanged | This is Godrej's own 60-page Adobe Illustrator e-brochure. Ghostscript (`/ebook` and `/screen`, multiple color-strategy variants) could not shrink it below its current size without visible quality loss — it's largely vector art, not raster photos, so image downsampling barely helps. **It sits right at/just over the 15MB line — flagging for you to decide: keep as-is, or host on Google Drive and link out.** |
+
+All other PDFs were already under 10MB and untouched.
+
+### Placeholder images ("Images coming soon")
+Built a reusable SVG placeholder (dark forest background, gold crest mark, "IMAGES COMING SOON", project name and location) matching the site's existing palette and typography. Applied to the 4 projects with no client photos: **Godrej Ivara, Codename NeverBefore, Mahindra Ivylush, Nyati Evoque** — used as both the card thumbnail and the hero image. Swapping in real photos later is a one-line change in `config.js` (`image` / `heroImage`).
+
+### RERA field
+Added `reraNumber` and `reraQr` to every project in `config.js`. Where a RERA number was already verified from an official document in Phase 1 (Kumar 47 East, Majestique Evolvus, Riverdale Grand, Duville Avira, Mahindra Ivylush), it was moved out of the generic `facts` list into this dedicated field, which now renders in its own "MahaRERA No." block on the detail page (with space for a QR image via `reraQr`) and as a small line on the project card. For the other 9 projects, `reraNumber` is empty and nothing renders — no numbers were invented. Confirmed via testing: the RERA block and QR space only appear when `reraNumber`/`reraQr` are non-empty.
+
+### Full 14-page check (desktop + mobile)
+Note: there are **14** published projects, not 13 as the earlier Phase 2 report said (it undercounted) — Godrej Ivara, VTP Aurelia, Codename NeverBefore, Kumar 47 East, Majestique Evolvus, Trump Towers Pune, Yoo Villas, Yoo Pune, 57 Avenue, Riverdale Grand, Duville Avira, Mahindra Ivylush, Nyati Evoque, The One at Purva Atmosphere.
+
+Every one of the 14 detail pages was visited and script-checked: every `<img>`, video `<source>`, poster and download link on each page was HEAD-requested — **zero 404s across all 14 pages**, and every asset URL path contained only that project's own slug (plus the shared site logo) — no cross-project media anywhere. Spot-checked visually on both desktop and a 375px mobile width (Trump Towers' full gallery/video/download stack, Kumar 47 East's RERA block, and the placeholder hero) — layouts reflow correctly, nothing overlaps or breaks, videos show their poster frames correctly with `preload="none"`.
+
+**Why Trump Towers has only 2 gallery images:** the client only ever sent 2 actual photographs for this project — `00003048` (the branded exterior ad creative, used as cover) and `00003049` (lobby/lounge interior). Everything else in that burst was video. The client then re-sent the exact same 2 photos and 4 videos a second time a few minutes later; those re-sends were byte-for-byte duplicates (confirmed by checksum) and were correctly dropped:
+
+| Kept (first sent) | Dropped (exact re-send) |
+|---|---|
+| `00003048-PHOTO-2026-11-23-12-27-52.jpg` | `00003054-PHOTO-2026-11-23-12-28-29.jpg` |
+| `00003049-PHOTO-2026-11-23-12-27-53.jpg` | `00003055-PHOTO-2026-11-23-12-28-29.jpg` |
+| `00003050-VIDEO-2026-11-23-12-28-01.mp4` | `00003056-VIDEO-2026-11-23-12-28-30.mp4` |
+| `00003051-VIDEO-2026-11-23-12-28-11.mp4` | `00003057-VIDEO-2026-11-23-12-28-31.mp4` |
+| `00003052-VIDEO-2026-11-23-12-28-18.mp4` | `00003058-VIDEO-2026-11-23-12-28-33.mp4` |
+| `00003053-VIDEO-2026-11-23-12-28-28.mp4` | `00003059-VIDEO-2026-11-23-12-28-34.mp4` |
+
+Double-check welcome — these are genuinely identical files (same bytes), not just similar-looking photos.
+
+### Git safety
+- Removed the stale `react-app/dist/` build folder (gitignored already, but it still held pre-compression copies of everything, including the removed Mahindra brochure — cleaned up so it can't be accidentally committed or confuse later checks).
+- Confirmed **no file in the repo exceeds 50MB**. The two largest tracked files are now `godrej-ivara-brochure.pdf` (15.67MB) and `vtp-aurelia-flipchart.pdf` (13.1MB); two videos (`yoo-villas-video-04.mp4` at 24MB, `nyati-evoque-video-01.mp4` at 17MB) are the only other files over 15MB, which is expected and fine for video.
+- `dist`, `dist-ssr` and `node_modules` were already in `react-app/.gitignore` — no new rule was needed.
+- Nothing has been committed.
+
+### Still need from you
+1. Decide on `godrej-ivara-brochure.pdf` (15.67MB) — keep on-site or move to Google Drive.
+2. A publishable (non-internal-use) version of the Mahindra Ivylush brochure, if you want one on the site.
+3. Everything still outstanding from §8 (RERA numbers, cover photos, 57 Avenue's address, etc.).
