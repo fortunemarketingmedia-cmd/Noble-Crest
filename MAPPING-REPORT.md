@@ -1,0 +1,361 @@
+# Noble Crest — Client Content Mapping Report (Phase 1)
+
+Generated from: `WhatsApp Chat - NOBELCREST PROPERTIES LLP X Fortune` (client folder, read-only, untouched)
+Target: `Noble Crest/react-app` (Vite + React site)
+
+**No website files have been changed and no assets have been copied. This is analysis only.**
+
+---
+
+## 0. Source material inventory
+
+- **130 items** in the client folder: 68 images, 28 videos, 32 documents (pdf/docx/pptx), 1 chat export (`_chat.txt`), 1 `.DS_Store` (ignored).
+- Subfolders found (all Google-Drive-downloaded, project-labelled): `AURELIA Images/`, `AURELIA LOGO/`, `Logo/`, `VTP code name neverbefore/`, `Villas in the Sky Reference Images/`.
+- Chat spans **22 Oct 2026 → 2 Dec 2026**. The actual project-content dump happens in three bursts: 18 Nov (Godrej/Kumar/Evolvus as documents only), 23 Nov 12:27pm–2:19pm (the big photo/video/brochure dump, project‑by‑project, separated by the client typing "Next"), and no further project content after that (24 Nov onward is just "when does the site go live" chatter — ignored).
+- The client's own message structure (numbered "1st Project" … "5th Project", then named headers like `*Trump Towers*`, `*Yoo Villa*`, `*57 Avenue*`, `*The One*`) was used as the primary project-boundary signal, cross-checked with file-name labels, timestamps and document content.
+
+### Website analysis summary
+- Stack: Vite + React (`react-app/`), React Router pages per category.
+- **`src/data/config.js` → `export const PROJECTS = []` is currently empty.** No client project exists on the site yet — nothing to "update", everything is a fresh add.
+- All imagery currently on the site (`src/data/images.js`) is **generic Unsplash stock** — none of it is project-specific, so there's nothing project-specific to replace, only to add.
+- Project category axes are `propertyType` (`residential` | `commercial`) and `requirement` (`sale` | `rent` | `lease`) — see `src/pages/projectCategories.js`. **Every one of the client's 14 projects is a residential apartment/villa marketed for sale** by its developer, so all of them map to `propertyType: 'residential'`, `requirement: 'sale'`. The Commercial/Rent/Lease category pages will stay empty (as now) — nothing in the client content belongs there.
+- `ProjectDetail.jsx` (the per-project page) currently only supports **one hero image + a text overview + a facts key/value list + a features bullet list**. It has **no gallery, no video player, and no floor-plan/download section**. To deliver what the client asked for (ordered photo gallery, lazy-loaded images, compressed video with poster, floor-plan downloads) this component and the `PROJECTS` data shape will need to be extended in Phase 2 — see §6.
+- No existing placeholder/dummy project content needs removing — the array is empty.
+
+---
+
+## 1. Projects identified (14)
+
+| # | Project | Developer | Location | Status |
+|---|---|---|---|---|
+| 1 | Godrej Ivara | Godrej Properties | Kharadi, Pune | Pre-Launch |
+| 2 | VTP Aurelia | VTP Realty | New Kharadi, Pune | Ongoing/Launch |
+| 3 | Codename NeverBefore ("Villas in the Sky") | VTP Realty | Unconfirmed (East/West Pune) | Upcoming teaser |
+| 4 | Kumar 47 East | Kumar Realty | Mundhwa, Pune | Ongoing (Wing B/C) |
+| 5 | Majestique Evolvus | Majestique Landmarks | Central Kharadi, Pune | Launch / Token open |
+| 6 | Trump Towers Pune | Panchshil Realty | Kalyani Nagar, Pune | Ready to Move |
+| 7 | Yoo Villas | Panchshil Realty (Yoo-branded) | Kharadi, Pune | Ongoing |
+| 8 | Yoo Pune | Panchshil Realty (Yoo-branded) | Magarpatta, Pune | Ready to Move |
+| 9 | 57 Avenue | Panchshil Realty | Pune (location tbc) | Under construction |
+| 10 | Riverdale Grand | Duville Estates | Kharadi, Pune | Under construction |
+| 11 | Duville Avira | Duville Estates | Mundhwa, Pune | Launched, RERA registered |
+| 12 | Mahindra Ivylush | Mahindra Lifespace | Wagholi, Pune | Under construction (phase-wise) |
+| 13 | Nyati Evoque | Nyati Group | Kalyani Nagar, Pune | Under construction |
+| 14a | The One at Purva Atmosphere | Puravankara | Keshav Nagar, Pune | New launch / pre-launch |
+| 14b | Purva Emerald Bay | Puravankara | Unconfirmed | Unknown (almost no content) |
+
+---
+
+## 2. Per-project detail
+
+### 1. Godrej Ivara — Kharadi, Pune
+- **Developer:** Godrej Properties · **Type:** Premium residential apartments · **Status:** Pre-launch
+- **Configs/Pricing:** 2 BHK 730 sqft ₹1.27Cr · 3 BHK 890/975/1105/1230 sqft ₹1.58–2.48Cr · 4 BHK 1580 sqft ₹3.08Cr
+- **Token:** ₹2,00,000 · **Land:** 12.8 acres, 11 towers, 6 acres green space
+- **Amenities:** 1,00,000 sqft clubhouse, 10,000 sqft gym, 20,000 sqft co-working, café, oval sports ground, indoor sports arena, lagoon pool
+- **Possession:** RERA-listed Aug 2032 · **RERA:** not stated in the PDF excerpt reviewed (check full 60-page brochure)
+- **Category:** Residential / Sale
+- **Images:** none sent (no photos/renders in chat)
+- **Videos:** none
+- **Documents:** `00003032-GODREJ IVARA – KHARADI, PUNE.pdf` (9pg overview, used for the text above), `00003033-E Brochure_Godrej Ivara Kharadi Pune.pdf` (60pg full e-brochure)
+- **Evidence:** explicit filename labels; "1st Project" marker in chat right before these two files.
+- **Missing:** cover/gallery image, confirmed RERA number, exact possession-per-tower.
+
+### 2. VTP Aurelia — New Kharadi, Pune
+- **Developer:** VTP Realty · **Type:** Residential apartments (2/3 BHK, Simplex & Duplex)
+- **Price:** ₹76 lakh – ₹1.35 Cr · **Towers:** 4 towers of 36 storeys · **Open space:** 70%
+- **Location highlights:** 5 min from EON IT Park & WTC, next to BAIF Forest, Ryan International & VIBGYOR schools walking distance, 15 min to Pune Airport
+- **Amenities:** large gym, 3-tier security, smart home automation, grand shopping boulevard
+- **Category:** Residential / Sale
+- **Images (18, cover marked):** `AURELIA Images/ELEVATION DAWN Lores.jpg` **(proposed cover — dusk elevation shot)**, `BIRD EYE 01 Lores.jpg`, `BIRD EYE 04 Lores.jpg`, `BIRD EYE NIGHT Lores.jpg`, `ELEVATION 02 NIGHT Lores.jpg`, `ELEVATION NIGHT Lores.jpg`, `GATE Lores.jpg`, `DRIVE WAY Lores.jpg`, `PODIUM ENTRY Lores.jpg`, `CLUB HOUSE DAY Lores.jpg`, `CLUB HOUSE Front Lores.jpg`, `CLUB HOUSE Lores.jpg`, `GYM CAM1 Lores.jpg`, `POOL 01 Lores.jpg`, `TENNIS Lores.jpg`, `AMPHITHEATER lORES.jpg`, `Open SEATING 02 Lores.jpg`, `HIGHSTREET 03 Lores.jpg`, `HIGHSTREET.jpg`
+- **Logo assets:** `AURELIA LOGO/` (5 variants — VTP-Aurelia.png/.jpg, rose-gold and white-on-rose-gold variants) — for branding use only, not gallery photos.
+- **Videos:** none
+- **Documents:** `VTP AURELIA Training Document.docx` (source of the description above), `VTP Aurelia Flipchart - 2025-08-16.pdf` (generic VTP brand collateral, low unique content)
+- **Evidence:** Drive folder names are literally "AURELIA Images"/"AURELIA LOGO"; training doc confirms project identity, location and pricing; this is one of the two Google Drive links the client labelled "2nd Project"/"3rd Project" in chat (18 Nov).
+- **Note:** images are architectural renders ("Lores" = low-res proofs), not finished-site photography — fine for a pre-launch/ongoing project page, but genuinely low-resolution; check actual pixel dimensions before enlarging on the page.
+
+### 3. Codename NeverBefore / "Villas in the Sky" — VTP Realty
+- **Developer:** VTP Realty · **Type:** Ultra-luxury sky villas (private lift per home, double-height living, villa open on 3 sides)
+- **Status:** Pre-launch teaser ("Never Seen. Never Heard.") — **no price, no confirmed BHK count, no confirmed address** in any material reviewed.
+- **Category:** Residential / Sale (teaser/coming-soon)
+- **Images:** `Codename - Never Before_Blissful Living.jpg` (root), `VTP Codename Never Before_Teaser 1 (1081 x 1350).jpg`, plus `Villas in the Sky Reference Images/` (12 files: `1.jpg`, `5.jpg`, `6.jpg`, `7.jpg`, `8.jpg`, `Villa in the Sky Ref 2 (1/2/3).png`, `Villa in the Sky Ref 3.jpg`, `Villa in the Sky Ref 4.jpg`, `Villas in the Sky Ref (1/2/3/4).jpeg`)
+- **⚠️ Important caveat on the "Reference Images" folder:** the client's own internal training deck for this project explicitly states *"Images for representation purpose only"* for this kind of material. These 12 files are **mood-board / inspiration references the sales team uses internally**, not confirmed renders of the actual building. Recommend confirming with the client whether these are safe to publish as "indicative" images or should be held back until official renders exist.
+- **Videos:** none
+- **Documents:** `VTP code name neverbefore/` + `Logo/` (identical logo files, see Duplicates below), `CodenameNeverBefore - Training Deck For Internal Purpose - 2025-10-10 - East & West (1).pdf`
+- **🚫 Do not publish this PDF or any page of it.** Its own footer repeats on every page: *"This document is for internal communication and training purpose only, not for circulation."* It was only used here to pull factual context, never to be linked/attached on the website.
+- **Evidence:** this is the second of the two "2nd/3rd Project" Google Drive links from 18 Nov; folder names and logo filenames match exactly.
+- **Missing:** location, RERA, pricing, configurations, launch date — effectively everything except the concept and amenities language. Recommend listing this as a low-detail "Coming Soon" teaser card rather than a full project page until the client supplies real facts.
+
+### 4. Kumar 47 East — Mundhwa, Pune
+- **Developer:** Kumar Realty (Kumar Properties) · **Address:** Magarpatta Rd, Somnath Nagar, Mundhwa Industrial Area, Pune 411036
+- **Configs:** 1 BHK 689 sqft ~₹97L · 2 BHK 702/778 sqft ₹99L–1.10Cr
+- **Construction:** earthquake-resistant, Aliform technology · **Clubhouse:** 10,000 sqft
+- **Possession:** Wing B Dec 2027, Wing C Dec 2029 · **RERA:** PR1260002602575 (phase; overall possession per RERA listed as March 2030)
+- **Rental benchmark (client note, internal use):** ~₹35–40K/month for a 2BHK — **do not publish**, this is an investment/rental talking point, not public listing info.
+- **Category:** Residential / Sale
+- **Images:** none sent directly; the 44.6MB sales-presenter `.pptx` almost certainly contains embedded renders — **optional Phase 2 step:** extract images from the pptx if the client doesn't supply standalone photos (flagged as a plan item, not done in Phase 1).
+- **Videos:** none
+- **Documents:** `00003039-KUMAR 47 EAST BY KUMAR REALTY ADS.docx`, `00003040-Kumar Realty_47 East_Sales Presenter_C2C_14 Oct 2026.pptx`, `00003041-2026.09.17 - B building - C wing - Typical floor plan (1).pdf`
+- **Evidence:** "4th Project" marker in chat; explicit filenames.
+- **Missing:** cover/gallery image, amenities confirmation, up-to-date pricing (docx says "indicative").
+
+### 5. Majestique Evolvus — Central Kharadi, Pune
+- **Developer:** Majestique Landmarks · **Type:** Premium 3/4 BHK · **Status:** Launch / token collection open
+- **Land:** ~10 acres · **Structure:** 5-level parking + ground + 26 floors · **RERA:** P52100054253 · **Possession:** Dec 2029 (tentative)
+- **Pricing:** 3 BHK 1,149–1,300 sqft ₹1.84–2.08Cr · 4 BHK (T11 tower) 1,565–1,715 sqft ₹2.58–2.83Cr
+- **Amenities:** 70+ listed, 27,000 sqft clubhouse, 33,400 sqft landscaped garden, 850m jogging track
+- **Category:** Residential / Sale
+- **Images:** none sent directly; same note as Kumar 47 East — the 3 brochure PDFs likely contain extractable renders (optional Phase 2 step).
+- **Videos:** none
+- **Documents:** `00003043-Evolvus Brochure.pdf` (35pg), `00003044-Evolvus E - brochure.pdf` (18pg), `00003045-Evolvus Presenter.pdf` (21pg), `00003046-MAJESTIQUE EVOLVUS...pdf` (6pg overview, source of the text above)
+- **Evidence:** "5th Project" marker in chat; explicit filenames.
+- **Missing:** cover/gallery image.
+
+### 6. Trump Towers Pune — Kalyani Nagar
+- **Developer:** Panchshil Realty (Trump-branded) · **Type:** Ultra-luxury residences · **Status:** Ready to move in
+- **Scale:** 2 towers, only 46 residences, one residence per floor, 5.5 BHK, private elevator access, 360° views
+- **Interiors:** designed by Matteo Nunziati · **Price:** ₹17.20 Cr onwards
+- **Category:** Residential / Sale
+- **Images (cover marked):** `00003048-PHOTO-2026-11-23-12-27-52.jpg` **(proposed cover — exterior twin-tower shot, branded ad creative)**, `00003049-PHOTO-2026-11-23-12-27-53.jpg` (lobby/lounge interior)
+- **Videos (all under 3 min, all kept):** `00003050` (34.7s), `00003051` (31.7s), `00003052` (25.7s), `00003053` (33.4s)
+- **Documents:** `00003060-Trump Towers Presenter.pdf` (27pg)
+- **Evidence:** explicit `*Trump Towers*` header in chat immediately following this media burst; full description text in the same message.
+- **Note:** both images are polished branded ad creatives (logo + headline text baked into the JPEG), not plain photography — fine to use as-is, or crop to the inner photo if a cleaner look is wanted (Phase 2 decision).
+- **Duplicates removed:** `00003054`/`00003055` (exact re-send of `048`/`049`) and `00003056`–`00003059` (exact re-send of `050`–`053`) — see §4.
+
+### 7. Yoo Villas — Kharadi
+- **Developer:** Panchshil Realty, Yoo-branded, designed by Kelly Hoppen · **Type:** Gated villa community
+- **Scale:** 80 acres, only 191 villas, 8.5-acre central park, 55,000 sqft clubhouse
+- **Configs:** V3 — 4.5 BHK, ~5,200 sqft carpet, ~6,700 sqft plot, ₹15 Cr++ · V2 — 5.5 BHK, ~9,500 sqft carpet, ~14,700 sqft plot, ₹35 Cr++
+- **Category:** Residential / Sale
+- **Images:** `00003070`, `00003071-PHOTO-2026-11-23-12-44-10.jpg`, `00003072-PHOTO-2026-11-23-12-44-11.jpg` (amenity/clubhouse renders)
+- **Videos (all kept, none over 3 min):** `00003067` (34.7s), `00003068` (24.1s), `00003069` (34.6s), `00003073` (142.4s)
+- **Documents:** `00003066-Yoovillas Brochure.pdf` (25pg)
+- **Evidence:** `*Yoo Villa*` header immediately before this burst; filename "Yoovillas Brochure.pdf".
+- **Note:** images are architectural renderings explicitly marked "for representative purposes only" in the source ad — present as renders/concept art, not finished photography.
+
+### 8. Yoo Pune — Magarpatta
+- **Developer:** Panchshil Realty (Yoo-branded) · **Status:** Ready to move in
+- **Scale:** 17 acres, 6 towers, 19 floors, 228 units, 2 apartments/floor
+- **Configs:** 4.5 BHK & 4.5 BHK + home theatre (double-height), carpet from 4,000 sqft, ₹12 Cr++
+- **Amenities:** 5-acre preserved rainforest trail, adult+kids pool, Tattva spa (11 rooms), USP "India's 1st Yoo-branded residence"
+- **Category:** Residential / Sale
+- **Images:** `00003080` – `00003084` (5 photos, 12:44:53–12:44:56)
+- **Videos (kept):** `00003078` (33.4s), `00003079` (46.1s)
+- **Documents:** `00003077-yoopune Brochure.pdf` (35pg)
+- **Evidence:** `*Yoo Pune*` header + full spec block immediately before this burst.
+
+### 9. 57 Avenue
+- **Developer:** Panchshil Realty · **Land:** 6.5 acres, 4 towers, 396 apartments total (low density)
+- **Configs:** 3.5 BHK ~2,017 sqft ₹4.45 Cr+ · 4.5 BHK ~3,400 sqft ₹7.5 Cr+ · **Possession:** 3–3.5 years from sale date
+- **Category:** Residential / Sale
+- **Images:** `00003096` – `00003100` (5 photos)
+- **Videos:** `00003095` (46.0s, **kept**) — `00003094` (359.3s, **EXCLUDED**, see §5)
+- **Documents:** `00003091-57Avenue - Brochure.pdf.pdf` (20pg), `00003092-57 Avenue - Panchshil Realty .pdf` (4pg), `00003093-Know your neighbourhood (57 Avenue).pdf` (5pg)
+- **Evidence:** `*57 Avenue*` header + config block immediately before this burst.
+- **Missing:** exact address/locality (chat only gives land parcel and config, not a named area) — check the brochure's full text for this in Phase 2.
+
+### 10. Riverdale Grand — Kharadi
+- **Developer:** Duville Estates · **Structure:** 31-storey towers, 27 floors of residences, 5-level parking, 20+ amenities
+- **Land:** 5 acres, 4 towers (B1–B4), 6 flats/floor · **RERA:** P52100034877
+- **Pricing by tower (sample):** B1/B2/B3 3BHK 1,085–1,417 sqft ₹1.79–2.52Cr (possession Mar/Dec 2027) · B4 3BHK 1,144–1,577 sqft ₹1.77–2.74Cr (possession May 2028)
+- **Category:** Residential / Sale
+- **Images:** `00003106-PHOTO-2026-11-23-12-49-37.jpg`, `00003107-PHOTO-2026-11-23-12-49-39.jpg`
+- **Videos:** `00003105` (102.0s, kept)
+- **Documents:** `00003103-Riverdale Grand Floor Plan Revised .pdf` (2pg), `00003104-Riverdale Grand FINAL Main Brochure_13.09.2023.pdf` (52pg)
+- **Evidence:** full "RIVERDALE GRAND" pricing block immediately before this burst; Google Maps link to Duville Estates also given.
+- **Note:** the main brochure also carries a second RERA number (P52100034874) for a sister project "Riverdale Avenue" — that project was never mentioned or sent separately in chat, so it is **not** being added; flagged only for awareness.
+
+### 11. Duville Avira — Mundhwa
+- **Developer:** Duville Estates · **Location:** Koregaon Park Annexe, North Main Road Extension, Mundhwa · **RERA:** PM1260002601985 · **Status:** Launched, RERA registered
+- **Land:** 2 acres · **Structure:** 4-level parking + 34 residential floors, 20+ amenities across 3 levels, no common-wall flats, 3-side open residences
+- **Configs:** 3BHK Premium 1,339 sqft ₹2.31Cr+ · 3BHK Imperia 1,443 sqft ₹2.49Cr+ · 3BHK Luxe 1,606 sqft ₹2.77Cr+ · 4BHK Premium 2,116 sqft ₹3.72Cr+
+- **Category:** Residential / Sale
+- **Images:** `00003113-PHOTO-2026-11-23-12-51-56.jpg`, `00003116-PHOTO-2026-11-23-12-52-08.jpg`
+- **Videos:** `00003111` (29.3s, kept)
+- **Documents:** `00003112-Duville Avira Mundhwa Floor Plan.pdf` (6pg), `00003115-AVIRA DUVILLE.pdf` (22pg)
+- **Evidence:** full project detail block + Google Maps link immediately before/during this burst.
+
+### 12. Mahindra Ivylush — Wagholi
+- **Developer:** Mahindra Lifespace Developers · **Location (from brochure, not chat):** Kharadi Annex, Sector R-14, Integrated Township, Village Wagholi, Pune 412207 (previously marketed as "Mahindra Codename Crown")
+- **RERA:** Tower A&B P52100055161, Tower E P52100055162 (valid to 31/12/2029), Tower C&D P52100078592 (valid to 31/08/2030)
+- **Configs:** 2BHK 770/870 sqft · 3BHK 1,115/1,237 sqft · 4BHK 1,600 sqft
+- **Highlights:** butterfly layouts, walk-in wardrobes, terrace decks, 2 clubhouses, 60%+ open space
+- **Category:** Residential / Sale
+- **Images:** none confidently matched — see UNSURE list (§3) for `00003118`/`00003120`
+- **Videos:** `00003124` (154.0s, **kept**) — `00003123` (339.8s, **EXCLUDED**, see §5)
+- **Documents:** `00003121-Mahindra Ivylush Brouchure.pdf` (47pg)
+- **Evidence:** full description block immediately before this burst.
+- **Missing:** cover/gallery image (pending the UNSURE items being confirmed), token/booking amount beyond the generic ₹1,00,000 mentioned.
+
+### 13. Nyati Evoque — Kalyani Nagar
+- **Developer:** Nyati Group · **Land:** 2 acres, 2 towers of 27 storeys, only 4 apartments/floor
+- **Configs:** 3BR 1,519/1,553 sqft ₹3.5Cr+ · 4BR 1,780/1,836 sqft ₹4.5Cr+
+- **Construction:** Aluform technology · **Location:** beside Nyati Tech Park, Kalyani Nagar
+- **Category:** Residential / Sale
+- **Images:** none sent
+- **Videos:** `00003127` (134.1s, kept). Client also shared an **external YouTube link** (`https://youtu.be/dvrfxqeovx0`) — not a downloadable local file, flagged for the client to confirm if/how they want it embedded.
+- **Documents:** `00003129-4BHK-1780sqft.pdf`, `00003130-3BHK-1519sqft.pdf`, `00003131-3BHK-1553sqft.pdf`, `00003132-4BHK-1836sqft.pdf` (unit floor plans, 1pg each), `00003133-DOC-20250127-WA0000..pdf` (scanned, no extractable text — content unclear, possibly a cost sheet; needs manual review)
+- **Evidence:** full `*Nyati Evoque, Kalyani Nagar*` description block immediately before this burst.
+- **Missing:** RERA number, cover/gallery image, possession date.
+
+### 14a. The One at Purva Atmosphere — Keshav Nagar
+- **Developer:** Puravankara · **Status:** New launch / pre-launch, Purva District
+- **Configs:** 2BHK Regular 756 sqft ₹1.09–1.14Cr · 2BHK Large 842 sqft ₹1.20–1.26Cr · 2BHK Comfort 858 sqft ₹1.23–1.29Cr · 3BHK Regular 976 sqft ₹1.39–1.46Cr · 3BHK Large 1,313 sqft ₹1.88–1.97Cr
+- **Tokens (internal sales terms, not for public listing):** Exclusive ₹1,08,000 refundable / Priority ₹2,07,000 non-refundable — **recommend omitting from the public page**, these read as internal sales-process detail rather than buyer-facing project facts.
+- **Category:** Residential / Sale
+- **Images:** `00003137-PHOTO-2026-11-23-14-18-18.jpg` (attached inline with the description text itself — high-confidence match)
+- **Videos:** UNSURE, see §3 — `00003138` (86.9s) and `00003140` (68.4s) are generic/unlabelled Puravankara footage that could belong to either this project or Purva Emerald Bay (14b); `00003139` (194.8s) is excluded outright by the 3-minute rule regardless of which project it belongs to.
+- **Documents:** `00003144-The One.pdf` (generic multi-city Puravankara corporate brochure, no project-specific numbers beyond what's already in the chat text)
+- **Evidence:** full launch-announcement text block with photo attached inline.
+
+### 14b. Purva Emerald Bay
+- **Developer:** Puravankara · **Status/location/pricing: unknown** — this project was never described in the chat text at all. Everything known about it comes from file names sent in the same burst as "The One."
+- **Category:** Residential / Sale (provisional)
+- **Images:** none confidently identified
+- **Videos:** `00003141-HQ720-Purva-EmeraldBay-Connectivity-V002.mp4` (47.2s, kept) — filename explicitly names "EmeraldBay". A second file, `HQ720-Purvankar-EmeraldBay-FPV_V002_1.mp4`, was sent but shows as **"document omitted"** in the chat export — it was never actually saved to disk, so it cannot be used.
+- **Documents:** `00003143-EB _ Missing link_Sales Presenter B12_A3 Size June 26_ C2C .pdf` — "EB" plausibly = Emerald Bay (matches the video's theme of "connectivity"/"missing link"), but the PDF is a scanned/image-based file with no extractable text to confirm this with certainty.
+- **Evidence:** filename label only (moderate confidence, not a guess but not from chat text either).
+- **Recommendation:** given there is almost no real content (no location, no configs, no price, no confirmed images), suggest **holding this project back** from the initial launch and asking the client for a proper info sheet, rather than publishing a near-empty page. Flagging rather than silently dropping it.
+
+---
+
+## 3. UNSURE list (do not assign without client confirmation)
+
+| Files | Candidates | Why unsure |
+|---|---|---|
+| `00003086` (37.9s video), `00003087` (28.8s video), `00003088` (32.5s video) | Yoo Pune (project 8) **or** 57 Avenue (project 9) | Sent right after a bare "Next" message and 11s after Yoo Pune's last photo, but only 14s before the 57 Avenue header starts — timestamp proximity is near-identical to both neighbours, and there is no filename or caption to break the tie. |
+| `00003118` (photo), `00003119-4 BHK Cost Sheet.pdf`, `00003120` (photo) | Duville Avira (project 11, has a 4BHK config) **or** Mahindra Ivylush (project 12, immediately follows) | Sent 3 minutes after Avira's last item but only 17–20 seconds before the Mahindra Ivylush brochure/description — timing leans toward Mahindra Ivylush, but a "4 BHK Cost Sheet" is equally plausible for Avira's "4 BHK Premium" unit. Needs the client to confirm which project these belong to. |
+| `00003138` (86.9s video), `00003140` (68.4s video) | The One at Purva Atmosphere (14a) **or** Purva Emerald Bay (14b) | Both are generic, unlabelled Puravankara interior/showflat footage with a "Puravankara" title card — no project-specific branding, sent in a burst that mixes both projects' files together. (The third video in this burst, `00003139`, is excluded anyway for exceeding 3 minutes.) |
+
+**DECISION (confirmed):** None of these were guessed into a project. All three groups were left out of the Phase 2 launch entirely — they do not appear on any project page. They can be added later once you confirm which project each belongs to.
+
+---
+
+## 4. Duplicates found and removed
+
+All within the **Trump Towers** burst — the client sent the exact same 2 photos + 4 videos twice in a row (identical files, confirmed by MD5 checksum, not just similar):
+
+| Keep (first sent) | Drop (exact re-send) |
+|---|---|
+| `00003048-PHOTO-2026-11-23-12-27-52.jpg` | `00003054-PHOTO-2026-11-23-12-28-29.jpg` |
+| `00003049-PHOTO-2026-11-23-12-27-53.jpg` | `00003055-PHOTO-2026-11-23-12-28-29.jpg` |
+| `00003050-VIDEO-2026-11-23-12-28-01.mp4` | `00003056-VIDEO-2026-11-23-12-28-30.mp4` |
+| `00003051-VIDEO-2026-11-23-12-28-11.mp4` | `00003057-VIDEO-2026-11-23-12-28-31.mp4` |
+| `00003052-VIDEO-2026-11-23-12-28-18.mp4` | `00003058-VIDEO-2026-11-23-12-28-33.mp4` |
+| `00003053-VIDEO-2026-11-23-12-28-28.mp4` | `00003059-VIDEO-2026-11-23-12-28-34.mp4` |
+
+Also, two **logo files** for the "Codename NeverBefore" project exist identically in two folders (`Logo/` and `VTP code name neverbefore/`) — same MD5, so only one copy will be used:
+- `Logo-CodenameNeverBefore.jpg` and `Logo-CodenameNeverBefore.png` (keep the copy in `VTP code name neverbefore/`, it's the more clearly-labelled folder).
+
+No other exact duplicates were found among the root-level images/videos (e.g. the visually-similar 57 Avenue videos `00003094`/`00003095` are genuinely different files, not duplicates).
+
+---
+
+## 5. Excluded videos (over 3 minutes / 180 seconds)
+
+| File | Duration | Project |
+|---|---|---|
+| `00003094-VIDEO-2026-11-23-12-45-43.mp4` | 359.3s (~6 min) | 57 Avenue |
+| `00003123-VIDEO-2026-11-23-12-55-36.mp4` | 339.8s (~5.7 min) | Mahindra Ivylush |
+| `00003139-VIDEO-2026-11-23-14-19-02.mp4` | 194.8s (~3.25 min) | The One / Purva Emerald Bay (unsure which, see §3) — excluded either way |
+
+All other videos in the folder are under the 180-second limit and are eligible for use (compression/poster generation happens in Phase 2).
+
+---
+
+## 6. Missing information, by project
+
+- **Godrej Ivara:** no images/videos; RERA number not confirmed from the material reviewed.
+- **VTP Aurelia:** no videos; images are low-res render proofs, not finished photography.
+- **Codename NeverBefore / Villas in the Sky:** no location, no RERA, no pricing, no confirmed configs, no videos; "reference images" may be internal mood-board material only (see caveat above).
+- **Kumar 47 East:** no images/videos (gallery would rely on extracting renders from the pptx — optional Phase 2 step, needs your go-ahead).
+- **Majestique Evolvus:** no images/videos (same pptx/brochure-extraction option as above).
+- **57 Avenue:** no confirmed street address/locality beyond "land parcel" language.
+- **Mahindra Ivylush:** no confirmed cover image (pending the UNSURE items in §3).
+- **Nyati Evoque:** no RERA number, no confirmed possession date, one unreadable scanned document (`00003133`).
+- **The One at Purva Atmosphere:** internal token amounts should not be published; video assignment uncertain.
+- **Purva Emerald Bay:** essentially everything — location, configuration, pricing, RERA, confirmed images. Recommend treating this as "not ready to publish" until the client sends real content.
+
+---
+
+## 7. Plan for Phase 2 (pending your approval)
+
+**Data layer**
+- Populate `react-app/src/data/config.js` → `PROJECTS` with the 13 projects approved from this report (holding back 14b Purva Emerald Bay unless you say otherwise), all as `propertyType: 'residential'`, `requirement: 'sale'`.
+- Extend the project object shape to add `gallery: [{src, alt}]`, `videos: [{src, poster}]`, and `floorPlans: [{label, file}]` — none of these exist on the schema today.
+
+**Component/UI work**
+- Extend `ProjectDetail.jsx` (currently hero image + text + facts list only) with a lazy-loaded image gallery section, a compressed-video section with poster images, and a floor-plan/brochure download section — styled to match the existing `Reveal`/card/section patterns already used elsewhere on the site, no redesign of the rest of the site.
+- `ProjectCategoryPage.jsx`'s existing card grid (`project.image`, `project.imageAlt`, `project.description`) needs no structural change — it'll just start rendering real cards instead of the "no verified inventory" empty state once `PROJECTS` is populated.
+
+**Asset pipeline**
+- New folder per project under a real assets location (e.g. `react-app/public/projects/<slug>/`), replacing the current all-Unsplash `images.js` pattern for these new entries.
+- Convert approved images to WebP, max ~1920px wide; compress videos to H.264 MP4 with a generated poster frame; crop/clean the ad-style Trump Towers/Yoo Villas creatives if you'd prefer plain photography over branded ad layouts (your call).
+- Floor-plan PDFs and brochures placed as downloadable files per project where the design allows it.
+
+**Decisions confirmed by you before Phase 2 began:**
+1. The 3 UNSURE groups (§3) → left out of this launch entirely.
+2. "Villas in the Sky" / Codename NeverBefore reference images → held back. This project ships as a text-only "Coming Soon" teaser (no gallery, no video).
+3. Kumar 47 East & Majestique Evolvus → renders extracted from their brochure PDF/PPTX files and used in the gallery (each image was visually checked before use — see §8).
+4. Purva Emerald Bay → held back entirely. No page, no data entry.
+5. Internal-only items (NeverBefore training deck; The One's token amounts; Kumar 47 East's internal rental benchmark) → excluded from everything public.
+
+Phase 2 is now complete — see §8 below.
+
+---
+
+## 8. Phase 2 completion report
+
+**What was built**
+- `react-app/src/data/config.js` — `PROJECTS` populated with 13 entries (all `propertyType: 'residential'`, `requirement: 'sale'`), extended with `gallery`, `videos` and `floorPlans` arrays per project.
+- `react-app/src/pages/ProjectDetail.jsx` — extended with a lazy-loaded image gallery section, a video section (poster image + `preload="none"` `<video>`), and a floor-plan/brochure downloads section. Each section only renders when the project has that kind of content, so Codename NeverBefore (no gallery/video/downloads) and the other text-light projects render cleanly with no empty sections or broken UI.
+- `react-app/src/style.css` — added `.gallery-grid`, `.gallery-item`, `.video-grid`, `.video-card` and `.download-list` rules, matching the site's existing card/section/typography system (gold/forest palette, Playfair headings, eyebrow labels), with responsive breakpoints at 980px and 620px matching the rest of the site.
+- `react-app/public/projects/<slug>/` — one folder per published project holding converted WebP images, compressed MP4 videos with JPEG posters, and the original floor-plan/brochure PDFs (and one PPTX) as download files.
+- `.claude/launch.json` — added so the dev server can be previewed (`noblecrest-dev`, `npm run dev`, port 5173).
+
+**Per-project image/video counts actually used**
+
+| Project | Images | Videos | Downloads |
+|---|---|---|---|
+| Godrej Ivara | 0 (stock placeholder card image only) | 0 | 1 brochure |
+| VTP Aurelia | 18 | 0 | 1 flipchart |
+| Codename NeverBefore | 0 (text-only teaser, stock placeholder card image) | 0 | 0 |
+| Kumar 47 East | 14 (extracted from sales presenter, visually verified) | 0 | 1 floor plan + 1 presenter |
+| Majestique Evolvus | 4 (extracted from brochure, visually verified) | 0 | 1 overview PDF |
+| Trump Towers Pune | 2 | 4 | 1 presenter |
+| Yoo Villas | 3 | 4 | 1 brochure |
+| Yoo Pune | 5 | 2 | 1 brochure |
+| 57 Avenue | 5 | 1 | 1 brochure |
+| Riverdale Grand | 2 | 1 | 1 floor plan + 1 brochure |
+| Duville Avira | 2 | 1 | 1 floor plan + 1 brochure |
+| Mahindra Ivylush | 0 (stock placeholder card image only) | 1 | 1 brochure |
+| Nyati Evoque | 0 (stock placeholder card image only) | 1 | 4 unit floor plans |
+| The One at Purva Atmosphere | 1 | 0 | 1 brochure |
+
+Three projects (Godrej Ivara, Codename NeverBefore, Mahindra Ivylush, Nyati Evoque) have no client-supplied photos and no extractable renders worth using, so their project-card thumbnail and hero currently fall back to the site's existing generic stock imagery (same Unsplash set already used elsewhere on the site) rather than inventing or stretching unrelated images — these should be swapped for real photos as soon as the client supplies them.
+
+**Files not used, and why**
+- The 3 UNSURE groups (§3) — left out per your decision, pending client confirmation of which project they belong to.
+- 3 videos excluded for exceeding 180 seconds (§5).
+- 8 duplicate files (6 Trump Towers re-sends + 2 duplicate logo files, §4).
+- "Villas in the Sky Reference Images" (12 files) and the NeverBefore training deck PDF — held back as internal-only material.
+- Purva Emerald Bay's one video and one PDF — held back with the rest of that project.
+- From the Kumar 47 East PPTX and Evolvus PDFs: all SVG icons, UI chrome, and generic stock photography (people, unrelated lifestyle imagery) embedded alongside the real renders were identified by visual inspection and excluded — only genuine building/amenity renders were used.
+- VTP Aurelia's 5 logo files (`AURELIA LOGO/`) — kept out of the gallery as branding assets, not project photography.
+
+**Verification performed**
+- `npm run build` (vite build + sitemap generation) completes with no errors.
+- Dev server checked in-browser: residential category grid shows all 13 projects with correct distinct cover images; each project detail page was spot-checked and shows only its own gallery/video/floor-plan assets (verified via network request log — no cross-project asset loads); Purva Emerald Bay and the unsure-media gaps correctly show no content; Codename NeverBefore renders as a clean text-only teaser; mobile viewport (375px) checked on VTP Aurelia — gallery and hero stack correctly; no console errors on any checked page.
+- One video (Yoo Villas video 4, a 142s aerial sequence) initially compressed to 60MB due to high-motion content; recompressed with a bitrate cap to 24MB. All other videos compressed to a reasonable 3–17MB each.
+- Total `public/projects/` footprint is ~450MB, but the bulk of that is the original brochure PDFs/PPTX (7–66MB each) kept as click-to-download files, not assets loaded on page render — page-rendered images and videos are reasonably sized (WebP images 30–600KB, videos 3–24MB with `preload="none"`).
+
+**Still needed from the client**
+- Confirmation on the 3 UNSURE media groups (§3).
+- Cover/gallery photos for Godrej Ivara, Codename NeverBefore, Mahindra Ivylush and Nyati Evoque.
+- RERA numbers for Godrej Ivara and Nyati Evoque.
+- Confirmed street address for 57 Avenue.
+- Location, pricing, configuration and launch details for Codename NeverBefore.
+- A proper info sheet for Purva Emerald Bay if the client wants it published.
+
+No commits were made — all changes are in the working tree for your review.

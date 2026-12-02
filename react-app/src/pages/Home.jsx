@@ -22,15 +22,15 @@ const JOURNEY = [
 ]
 
 export default function Home() {
-  useTitle('Nobelcrest Properties | Real Estate Consultancy in India & Dubai', 'Explore residential and commercial real estate opportunities across Mumbai, Pune and Dubai with Nobelcrest Properties. Transparent guidance for buying, selling, renting and leasing.', [
-    { '@context': 'https://schema.org', '@type': 'Organization', name: 'Nobelcrest Properties LLP', url: window.location.origin, description: 'Relationship-driven real estate consultancy serving residential and commercial property requirements across India and Dubai.', areaServed: ['Mumbai', 'Pune', 'Dubai'] },
+  useTitle('Nobelcrest Properties | Real Estate Consultancy in India & Dubai', 'Explore residential and commercial real estate opportunities across Mumbai, Pune and Dubai. Pune enquiries also include industrial property and land.', [
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'Nobelcrest Properties LLP', url: window.location.origin, description: 'Relationship-driven real estate consultancy serving residential and commercial property requirements across India and Dubai, with Pune support for industrial property and land.', areaServed: ['Mumbai', 'Pune', 'Dubai'] },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Nobelcrest Properties LLP', url: window.location.origin },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HOME_FAQS.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
   ])
   return <>
     <div className="home-hero hero-modern" style={{ backgroundImage: `url(${IMG.glass})` }}>
       <div className="hero-grain" />
-      <div className="wrap hero-copy"><div className="hero-serial"><span>NCP</span><i /> <span>IND · UAE</span></div><p className="hero-kicker">A considered approach to real estate</p><h1><span>Property guidance</span><em>without the noise.</em></h1><p>Nobelcrest helps clients navigate residential and commercial opportunities across Mumbai, Pune and Dubai with market perspective, transparent communication and personal attention.</p><div className="actions"><Link className="btn" to="/projects">Explore Opportunities</Link><EnquireLink className="btn ghost">Begin a Conversation</EnquireLink></div></div>
+      <div className="wrap hero-copy"><div className="hero-serial"><span>NCP</span><i /> <span>IND · UAE</span></div><p className="hero-kicker">A considered approach to real estate</p><h1><span>Property guidance</span><em>without the noise.</em></h1><p>Nobelcrest helps clients navigate residential and commercial opportunities across Mumbai, Pune and Dubai. In Pune, our enquiries also cover industrial property and land.</p><div className="actions"><Link className="btn" to="/projects">Explore Opportunities</Link><EnquireLink className="btn ghost">Begin a Conversation</EnquireLink></div></div>
       <div className="hero-side-note"><span>Scroll to discover</span><i /></div>
     </div>
     <div className="search-shell"><div className="wrap"><PropertySearch /></div></div>
