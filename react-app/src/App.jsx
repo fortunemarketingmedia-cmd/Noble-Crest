@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { initScroll } from './lib/scrollSetup'
 import Layout from './components/Layout'
 import { EnquireProvider } from './components/EnquireModal'
 import Home from './pages/Home'
@@ -19,16 +21,18 @@ import LeaseProjects from './pages/LeaseProjects'
 export default function App() {
   const location = useLocation()
   const reduceMotion = useReducedMotion()
+  useEffect(() => { initScroll() }, [])
   return (
     <EnquireProvider>
       <Layout>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="page-transition"
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: reduceMotion ? 0 : 0.52, ease: [0.22, 1, 0.36, 1] }}
           >
             <Routes location={location}>
               <Route path="/" element={<Home />} />
