@@ -26,7 +26,7 @@ export default function ProjectDetail() {
 
     {project.gallery?.length > 0 && <section className="cream"><div className="wrap"><div className="section-head"><span className="eyebrow">Gallery</span><h2>A closer look at {project.name}</h2></div><div className="gallery-grid">{project.gallery.map((item, index) => <Reveal key={item.src} className="gallery-item" style={{ transitionDelay: `${(index % 6) * 70}ms` }}><RevealImage src={item.src} alt={item.alt} delay={(index % 6) * 0.06} /></Reveal>)}</div></div></section>}
 
-    {project.videos?.length > 0 && <section><div className="wrap"><div className="section-head"><span className="eyebrow">Video</span><h2>See {project.name} in motion</h2></div><div className="video-grid">{project.videos.map((item) => <div className="video-card" key={item.src}><video controls preload="none" poster={item.poster} playsInline><source src={item.src} type="video/mp4" /></video></div>)}</div></div></section>}
+    {project.videos?.length > 0 && <section><div className="wrap"><div className="section-head"><span className="eyebrow">Video</span><h2>See {project.name} in motion</h2></div><div className="video-grid">{project.videos.map((item) => <div className="video-card" key={item.src}><video controls preload="metadata" poster={item.poster} playsInline><source src={item.src} type="video/mp4" /></video></div>)}</div></div></section>}
 
     {project.floorPlans?.length > 0 && <section className="cream"><div className="wrap"><div className="section-head"><span className="eyebrow">Downloads</span><h2>Floor plans &amp; brochures</h2></div><ul className="download-list">{project.floorPlans.map((item) => <li key={item.file}><a href={item.file} download>{item.label}<span>Download ↓</span></a></li>)}</ul></div></section>}
 

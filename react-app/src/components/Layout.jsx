@@ -5,7 +5,6 @@ import Footer from './Footer'
 import { EnquireFloatButton } from './EnquireModal'
 import ConsentManager from './ConsentManager'
 import ScrollProgress from './ScrollProgress'
-import CinematicIntro from './CinematicIntro'
 
 export default function Layout({ children }) {
   const { pathname } = useLocation()
@@ -17,7 +16,6 @@ export default function Layout({ children }) {
 
   return (
     <>
-      <CinematicIntro />
       <Header />
       <ScrollProgress />
       <main id="main-content" tabIndex="-1">{children}</main>

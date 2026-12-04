@@ -27,6 +27,7 @@ export default function RevealImage({ src, alt, className, loading = 'lazy', del
       alt={alt}
       className={className}
       loading={loading}
+      decoding="async"
       initial={false}
       animate={visible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.08 }}
       whileHover={reduceMotion || !hoverZoom ? undefined : { scale: hoverZoom, transition: { duration: 0.4, ease: 'easeOut' } }}

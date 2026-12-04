@@ -28,5 +28,5 @@ export default function ClipRevealImage({ src, alt, className, loading = 'lazy',
     })
     return () => ctx.revert()
   }, [direction])
-  return <img ref={ref} src={src} alt={alt} className={className} loading={loading} />
+  return <img ref={ref} src={src} alt={alt} className={className} loading={loading} decoding="async" />
 }

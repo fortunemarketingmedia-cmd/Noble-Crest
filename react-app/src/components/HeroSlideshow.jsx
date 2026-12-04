@@ -8,6 +8,7 @@ const SLIDE_SECONDS = 6
 
 export default function HeroSlideshow({ slides }) {
   const [active, setActive] = useState(0)
+  const [loaded, setLoaded] = useState(() => new Set([0]))
   const headlineRef = useRef(null)
   const timerRef = useRef(null)
 
@@ -16,6 +17,19 @@ export default function HeroSlideshow({ slides }) {
     timerRef.current = window.setInterval(() => setActive((i) => (i + 1) % slides.length), SLIDE_SECONDS * 1000)
     return () => window.clearInterval(timerRef.current)
   }, [slides.length])
+
+  // Keep the initial request small and warm the next slide after first paint.
+  useEffect(() => {
+    if (!slides.length) return undefined
+    const next = (active + 1) % slides.length
+    const timer = window.setTimeout(() => {
+      const image = new Image()
+      image.decoding = 'async'
+      image.onload = () => setLoaded((current) => new Set(current).add(next))
+      image.src = slides[next].src
+    }, active === 0 ? 1200 : 150)
+    return () => window.clearTimeout(timer)
+  }, [active, slides])
 
   function goTo(index) {
     window.clearInterval(timerRef.current)
@@ -36,7 +50,7 @@ export default function HeroSlideshow({ slides }) {
         <div
           key={slide.src}
           className={`rd-hero-slide${i === active ? ' is-active' : ''}`}
-          style={{ backgroundImage: `url(${slide.src})` }}
+          style={loaded.has(i) || i === active ? { backgroundImage: `url(${slide.src})` } : undefined}
           aria-hidden={i !== active}
         />
       ))}
