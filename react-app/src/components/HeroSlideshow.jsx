@@ -18,16 +18,20 @@ export default function HeroSlideshow({ slides }) {
     return () => window.clearInterval(timerRef.current)
   }, [slides.length])
 
-  // Keep the initial request small and warm the next slide after first paint.
+  // Eagerly preload slide 0 at high priority and warm the next slide shortly after mount.
   useEffect(() => {
     if (!slides.length) return undefined
+    const first = new Image()
+    first.fetchPriority = 'high'
+    first.decoding = 'async'
+    first.src = slides[0].src
     const next = (active + 1) % slides.length
     const timer = window.setTimeout(() => {
       const image = new Image()
       image.decoding = 'async'
       image.onload = () => setLoaded((current) => new Set(current).add(next))
       image.src = slides[next].src
-    }, active === 0 ? 1200 : 150)
+    }, active === 0 ? 200 : 100)
     return () => window.clearTimeout(timer)
   }, [active, slides])
 

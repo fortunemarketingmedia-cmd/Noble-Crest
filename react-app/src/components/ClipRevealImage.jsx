@@ -7,7 +7,7 @@ import { reduceMotion } from '../lib/scrollSetup'
  * enters the viewport, once. Visible by default (clip-path set only via
  * JS at mount), so it degrades safely if GSAP never runs.
  */
-export default function ClipRevealImage({ src, alt, className, loading = 'lazy', direction = 'left' }) {
+export default function ClipRevealImage({ src, alt, className, loading = 'eager', direction = 'left' }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -16,13 +16,13 @@ export default function ClipRevealImage({ src, alt, className, loading = 'lazy',
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { clipPath: from, scale: 1.1 },
+        { clipPath: from, scale: 1.06 },
         {
           clipPath: 'inset(0 0 0 0)',
           scale: 1,
-          duration: 1.1,
+          duration: 0.65,
           ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+          scrollTrigger: { trigger: el, start: 'top 95%', toggleActions: 'play none none none' },
         },
       )
     })

@@ -54,7 +54,7 @@ export default function ShapeReveal({ image, caption }) {
       </svg>
       <div className="shape-reveal-sticky">
         <div className="shape-reveal-window" ref={windowRef}>
-          <img src={image} alt="" loading="lazy" />
+          <img src={image} alt="" loading="eager" decoding="async" />
         </div>
         <div className="shape-reveal-caption" ref={captionRef} style={{ opacity: reduceMotion ? 1 : undefined }}>
           <TowerMark size={22} color="var(--gold2)" />
