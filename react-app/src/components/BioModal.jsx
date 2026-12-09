@@ -24,8 +24,8 @@ export default function BioModal({ person, onClose }) {
   const paragraphs = person.bio?.length ? person.bio : [person.copy]
 
   return createPortal(
-    <div className="modal open bio-modal" role="dialog" aria-modal="true" aria-labelledby="bio-title" onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
-      <div className="box bio-box" ref={boxRef}>
+    <div className="modal open bio-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="bio-title" onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <div className="box bio-box" data-lenis-prevent ref={boxRef}>
         <button className="x" type="button" onClick={onClose} aria-label="Close bio">×</button>
         <div className="bio-avatar">{person.photo ? <img src={person.photo} alt={person.name} /> : <span>{initials}</span>}</div>
         <p className="role">{person.role}</p>
