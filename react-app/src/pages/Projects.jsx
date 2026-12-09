@@ -72,7 +72,7 @@ export default function Projects() {
       <div className="project-section-label"><span>Explore by property type</span><b>01 — 02</b></div>
       <div className="project-type-grid">
         {PROPERTY_CATEGORIES.map((category) => <Reveal as={Link} to={category.to} className="project-overview-card project-overview-card-large" key={category.title}>
-          <img src={category.image} alt={`${category.title} property`} loading="lazy" />
+          <img src={category.image} alt={`${category.title} property`} loading="eager" decoding="async" />
           <span className="project-card-shade" />
           <span className="project-card-number">{category.number}</span>
           <div className="project-card-copy"><p>Property type</p><h3>{category.title}</h3><span>{category.text}</span><b>Explore {category.title} <i>↗</i></b></div>
@@ -84,7 +84,7 @@ export default function Projects() {
       <div className="project-section-label"><span>Explore by requirement</span><b>03 — 05</b></div>
       <div className="project-requirement-grid">
         {REQUIREMENT_CATEGORIES.map((category) => <Reveal as={Link} to={category.to} className="project-overview-card" key={category.title}>
-          <img src={category.image} alt={`${category.title} property opportunities`} loading="lazy" />
+          <img src={category.image} alt={`${category.title} property opportunities`} loading="eager" decoding="async" />
           <span className="project-card-shade" />
           <span className="project-card-number">{category.number}</span>
           <div className="project-card-copy"><p>Requirement</p><h3>{category.title}</h3><span>{category.text}</span><b>View opportunities <i>↗</i></b></div>

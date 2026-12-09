@@ -9,12 +9,12 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
  */
 export default function RevealImage({ src, alt, className, loading = 'lazy', delay = 0, hoverZoom = 1.04 }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-8% 0px' })
+  const inView = useInView(ref, { once: true, margin: '250px 0px' })
   const reduceMotion = useReducedMotion()
   const [forced, setForced] = useState(false)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setForced(true), 3000)
+    const timer = window.setTimeout(() => setForced(true), 1200)
     return () => window.clearTimeout(timer)
   }, [])
 
@@ -29,9 +29,9 @@ export default function RevealImage({ src, alt, className, loading = 'lazy', del
       loading={loading}
       decoding="async"
       initial={false}
-      animate={visible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.08 }}
+      animate={visible ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.04 }}
       whileHover={reduceMotion || !hoverZoom ? undefined : { scale: hoverZoom, transition: { duration: 0.4, ease: 'easeOut' } }}
-      transition={{ duration: 0.8, delay, ease: [0.2, 0.8, 0.2, 1] }}
+      transition={{ duration: 0.35, delay: Math.min(delay, 0.08), ease: [0.2, 0.8, 0.2, 1] }}
     />
   )
 }
