@@ -50,6 +50,9 @@ export default function App() {
               <Route path="/terms-of-use" element={<Legal type="terms" />} />
               <Route path="/website-disclaimer" element={<Legal type="disclaimer" />} />
               <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
+              <Route path="/about" element={<Navigate to="/about-us" replace />} />
+              <Route path="/about-us.html" element={<Navigate to="/about-us" replace />} />
+              <Route path="/index.html" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>

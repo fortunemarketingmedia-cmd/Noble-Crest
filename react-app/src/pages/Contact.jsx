@@ -11,7 +11,7 @@ export default function Contact() {
   const [status, setStatus] = useState('idle')
   const openedAt = useRef(0)
   useEffect(() => { openedAt.current = Date.now() }, [])
-  useTitle('Contact Nobelcrest Properties | India & Dubai Real Estate', 'Contact Saloni Birla in Pune for residential, commercial, industrial property and land enquiries. Call 9860834200 or 9665934200.', [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${window.location.origin}/` }, { '@type': 'ListItem', position: 2, name: 'Contact Us', item: window.location.href }] }])
+  useTitle('Contact Nobelcrest Properties | India & Dubai Real Estate', 'Contact Nobelcrest Properties in Pune for residential, commercial, industrial property and land enquiries. Call 9860834200 or 9665934200.', [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${window.location.origin}/` }, { '@type': 'ListItem', position: 2, name: 'Contact Us', item: window.location.href }] }])
 
   async function onSubmit(event) {
     event.preventDefault()
@@ -27,7 +27,7 @@ export default function Contact() {
   }
 
   const direct = [
-    ['Contact Person', COMPANY.contactPerson],
+    COMPANY.contactPerson && ['Contact Person', COMPANY.contactPerson],
     COMPANY.phone && ['Pune Contact (Primary)', <a href={`tel:${COMPANY.phone}`} key="phone">{COMPANY.phone}</a>],
     COMPANY.alternatePhone && ['Alternate Contact', <a href={`tel:${COMPANY.alternatePhone}`} key="alternate-phone">{COMPANY.alternatePhone}</a>],
     COMPANY.whatsapp && ['WhatsApp', <a href={`https://wa.me/${COMPANY.whatsapp.replace(/\D/g, '')}`} key="whatsapp">{COMPANY.whatsapp}</a>],
@@ -35,7 +35,7 @@ export default function Contact() {
     COMPANY.salesEmail && ['Sales Email', <a href={`mailto:${COMPANY.salesEmail}`} key="sales-email">{COMPANY.salesEmail}</a>],
     COMPANY.indiaAddress && ['Pune Office', <span className="address-block" key="address">{COMPANY.indiaAddress}</span>],
     COMPANY.mapsUrl && ['Map', <a href={COMPANY.mapsUrl} target="_blank" rel="noopener noreferrer" key="map">View on Google Maps</a>],
-    ['MahaRERA Agent Registration No.', COMPANY.reraNumber],
+    ['MahaRERA Registration No.', COMPANY.reraNumber],
     COMPANY.dubaiAddress && ['Dubai Office', COMPANY.dubaiAddress],
     COMPANY.businessHours && ['Business Hours', COMPANY.businessHours],
   ].filter(Boolean)
@@ -43,7 +43,7 @@ export default function Contact() {
   return <>
     <PageHero title="Let’s Talk About Your Property Requirement" sub="The more context you provide, the easier it is for our team to understand the property conversation most relevant to you." img={IMG.glass} crumb="Contact Us" />
     <section><div className="wrap contact-layout">
-      <div className="contact-intro"><span className="eyebrow">Start With What You Need</span><h2>Share the requirement. We’ll help clarify the next step.</h2><p>Contact Saloni Birla for residential, commercial, industrial or land requirements in Pune, or to discuss buying, selling, renting and leasing.</p><div className="contact-pending"><h3>Direct contact details</h3>{direct.length ? <dl>{direct.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <p>Official phone, WhatsApp, email, office address and business hours will be published here once confirmed.</p>}<p><b>Markets served</b><br />Pune · Mumbai · Dubai</p></div></div>
+      <div className="contact-intro"><span className="eyebrow">Start With What You Need</span><h2>Share the requirement. We’ll help clarify the next step.</h2><p>Contact our Pune team for residential, commercial, industrial or land requirements, or to discuss buying, selling, renting and leasing.</p><div className="contact-pending"><h3>Direct contact details</h3>{direct.length ? <dl>{direct.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <p>Official phone, WhatsApp, email, office address and business hours will be published here once confirmed.</p>}<p><b>Markets served</b><br />Pune · Mumbai · Dubai</p></div></div>
       {status === 'success' ? <div className="success" role="status"><span>✓</span><h2>Thank you for contacting Nobelcrest.</h2><p>Your enquiry has been received. A member of our team will review the details and get in touch using the information you shared.</p></div> : <form className="contact-form" onSubmit={onSubmit}>
         {context && <p className="form-context">Enquiry context: <b>{context}</b></p>}
         <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex="-1" autoComplete="off" /></label>

@@ -31,6 +31,7 @@ export const LEADERS = [
   {
     name: 'Dr. Panjab Kathe',
     role: 'Director',
+    photo: '/team/dr-panjab-kathe.jpg',
     experience: '20+ Years of Experience',
     copy: 'An accomplished entrepreneur with over two decades of experience across leadership, business development, construction, project development and large-scale management. His background brings a broad commercial and project-oriented perspective to Nobelcrest.',
     bio: [
@@ -46,12 +47,14 @@ export const LEADERS = [
   {
     name: 'Ayub Khan',
     role: 'Director',
+    photo: '/team/ayub-khan.jpg',
     experience: '30+ Years of Experience',
     copy: 'A veteran business leader with more than three decades of experience across the UAE and Indian real estate markets, along with exposure to infrastructure sectors. His cross-market experience brings a practical perspective to client requirements in India and Dubai.',
   },
   {
     name: 'Ayesha Ayub Khan Pathan',
     role: 'Administrative Manager · Real Estate Agent · Dubai Real Estate Professional',
+    photo: '/team/ayesha-ayub-khan-pathan.jpg',
     experience: '4+ Years in Dubai Real Estate',
     copy: 'Ayesha combines hands-on administrative expertise with client-facing real estate experience across property operations, documentation, tenancy procedures, listings, buying, selling and leasing. Her approach is centred on honest communication, professionalism and service.',
     associations: {
