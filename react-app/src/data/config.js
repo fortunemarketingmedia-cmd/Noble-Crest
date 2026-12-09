@@ -4,7 +4,7 @@ const INDIA_ADDRESS_ONELINE = 'NobelCrest Properties LLP, Office No. 205, 2nd Fl
 
 export const COMPANY = {
   name: 'Nobelcrest Properties LLP',
-  contactPerson: 'Saloni Birla',
+  contactPerson: '',
   phone: import.meta.env.VITE_PHONE || '9860834200',
   alternatePhone: import.meta.env.VITE_ALTERNATE_PHONE || '9665934200',
   reraNumber: 'A061262604735',

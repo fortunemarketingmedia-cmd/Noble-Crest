@@ -53,7 +53,6 @@ export default function Header() {
         <Link to="/" className="site-nav-brand" aria-label="Nobelcrest Properties home">
           <TowerMark size={26} color="var(--gold2)" />
           <span className="site-nav-word">NOBELCREST</span>
-          <span className="exp-tag"><b>NobelCrest</b> Powered by <b>eXp</b></span>
         </Link>
         <ul className="site-nav-group right">
           {RIGHT_ITEMS.map((item) => <li key={item.to}><NavLink to={item.to}>{item.label}</NavLink></li>)}
