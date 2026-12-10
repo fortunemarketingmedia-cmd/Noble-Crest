@@ -9,36 +9,106 @@ const PROPERTY_CATEGORIES = [
   {
     number: '01',
     title: 'Commercial',
-    text: 'Offices, retail spaces and other commercial requirements shaped around location, use, access and business priorities.',
+    text: 'Offices, retail spaces, shops, showrooms and commercial requirements shaped around location, use, access and business priorities.',
     image: IMG.office,
     to: '/projects/commercial',
   },
   {
     number: '02',
     title: 'Residential',
-    text: 'Homes and residences considered around lifestyle, location, configuration, budget and long-term priorities.',
+    text: 'Homes, flats and residences considered around lifestyle, location, configuration, budget and long-term priorities.',
     image: IMG.home2,
     to: '/projects/residential',
   },
 ]
 
-const REQUIREMENT_CATEGORIES = [
+const FORMAT_CATEGORIES = [
   {
     number: '03',
+    title: 'Flats',
+    text: 'Verified 1, 2, 3, 4 & 5 BHK apartments across established and emerging residential corridors.',
+    image: IMG.home,
+    to: '/projects/flats',
+  },
+  {
+    number: '04',
+    title: 'Shops',
+    text: 'High-street, neighbourhood and podium retail shop units selected for visibility and footfall.',
+    image: IMG.retail,
+    to: '/projects/shops',
+  },
+  {
+    number: '05',
+    title: 'Showrooms',
+    text: 'Main-road flagship showroom spaces with strong frontage, display scale and customer access.',
+    image: IMG.mall,
+    to: '/projects/showrooms',
+  },
+]
+
+const ADVISORY_VERTICALS = [
+  {
+    number: '06',
+    title: 'JV (Joint Venture)',
+    text: 'Structured joint venture alignment for landowners, developers and strategic real estate partners.',
+    image: IMG.glass,
+    to: '/projects/jv',
+  },
+  {
+    number: '07',
+    title: 'Land – (Residential / Commercial)',
+    text: 'Residential plots, commercial land parcels and strategic land acquisitions with verified fundamentals.',
+    image: IMG.house,
+    to: '/projects/land',
+  },
+  {
+    number: '08',
+    title: 'Development',
+    text: 'Residential, commercial and redevelopment project advisory from concept positioning to delivery.',
+    image: IMG.work,
+    to: '/projects/development',
+  },
+  {
+    number: '09',
+    title: 'Interior',
+    text: 'Residential and commercial interior design, space planning and turnkey fit-out coordination.',
+    image: IMG.apt,
+    to: '/projects/interior',
+  },
+  {
+    number: '10',
+    title: 'Travel',
+    text: 'Curated travel and site-visit coordination for outstation, NRI and international clients.',
+    image: IMG.lobby,
+    to: '/projects/travel',
+  },
+  {
+    number: '11',
+    title: 'Education Consulting (Healthcare Industry)',
+    subtitle: 'National & International',
+    text: 'National and international healthcare education consulting, institutional advisory and campus support.',
+    image: IMG.work2,
+    to: '/projects/education-consulting',
+  },
+]
+
+const REQUIREMENT_CATEGORIES = [
+  {
+    number: '12',
     title: 'For Sale',
     text: 'Guidance for buyers and owners across verified residential and commercial sale opportunities.',
     image: IMG.tower,
     to: '/projects/sale',
   },
   {
-    number: '04',
+    number: '13',
     title: 'For Rent',
     text: 'Rental searches for homes and business spaces, organised around practical needs and timing.',
     image: IMG.living,
     to: '/projects/rent',
   },
   {
-    number: '05',
+    number: '14',
     title: 'For Lease',
     text: 'Structured lease guidance for occupiers and owners, with attention to operational fit and terms.',
     image: IMG.work2,
@@ -81,10 +151,34 @@ export default function Projects() {
     </div></section>
 
     <section className="project-requirement-section"><div className="wrap">
-      <div className="project-section-label"><span>Explore by requirement</span><b>03 — 05</b></div>
+      <div className="project-section-label"><span>Commercial &amp; unit formats</span><b>03 — 05</b></div>
+      <div className="project-requirement-grid">
+        {FORMAT_CATEGORIES.map((category) => <Reveal as={Link} to={category.to} className="project-overview-card" key={category.title}>
+          <img src={category.image} alt={`${category.title} opportunities`} loading="lazy" decoding="async" />
+          <span className="project-card-shade" />
+          <span className="project-card-number">{category.number}</span>
+          <div className="project-card-copy"><p>Commercial &amp; Unit Format</p><h3>{category.title}</h3><span>{category.text}</span><b>Explore {category.title} <i>↗</i></b></div>
+        </Reveal>)}
+      </div>
+    </div></section>
+
+    <section className="project-type-section project-verticals-section"><div className="wrap">
+      <div className="project-section-label"><span>Land, development &amp; specialised verticals</span><b>06 — 11</b></div>
+      <div className="project-requirement-grid project-verticals-grid">
+        {ADVISORY_VERTICALS.map((category) => <Reveal as={Link} to={category.to} className="project-overview-card" key={category.title}>
+          <img src={category.image} alt={category.title} loading="lazy" decoding="async" />
+          <span className="project-card-shade" />
+          <span className="project-card-number">{category.number}</span>
+          <div className="project-card-copy"><p>{category.subtitle || 'Specialised Vertical'}</p><h3>{category.title}</h3><span>{category.text}</span><b>Explore vertical <i>↗</i></b></div>
+        </Reveal>)}
+      </div>
+    </div></section>
+
+    <section className="project-requirement-section"><div className="wrap">
+      <div className="project-section-label"><span>Explore by requirement</span><b>12 — 14</b></div>
       <div className="project-requirement-grid">
         {REQUIREMENT_CATEGORIES.map((category) => <Reveal as={Link} to={category.to} className="project-overview-card" key={category.title}>
-          <img src={category.image} alt={`${category.title} property opportunities`} loading="eager" decoding="async" />
+          <img src={category.image} alt={`${category.title} property opportunities`} loading="lazy" decoding="async" />
           <span className="project-card-shade" />
           <span className="project-card-number">{category.number}</span>
           <div className="project-card-copy"><p>Requirement</p><h3>{category.title}</h3><span>{category.text}</span><b>View opportunities <i>↗</i></b></div>

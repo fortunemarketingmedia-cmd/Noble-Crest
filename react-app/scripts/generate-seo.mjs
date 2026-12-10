@@ -3,7 +3,30 @@ import { resolve } from 'node:path'
 
 const origin = (process.env.VITE_SITE_URL || '').replace(/\/$/, '')
 const output = resolve('dist')
-const routes = ['/', '/about-us', '/services', '/projects', '/contact-us', '/privacy-policy', '/terms-of-use', '/website-disclaimer']
+const routes = [
+  '/',
+  '/about-us',
+  '/services',
+  '/projects',
+  '/projects/commercial',
+  '/projects/residential',
+  '/projects/flats',
+  '/projects/shops',
+  '/projects/showrooms',
+  '/projects/jv',
+  '/projects/interior',
+  '/projects/travel',
+  '/projects/land',
+  '/projects/development',
+  '/projects/education-consulting',
+  '/projects/sale',
+  '/projects/rent',
+  '/projects/lease',
+  '/contact-us',
+  '/privacy-policy',
+  '/terms-of-use',
+  '/website-disclaimer',
+]
 
 if (!origin) {
   await rm(resolve(output, 'sitemap.xml'), { force: true })

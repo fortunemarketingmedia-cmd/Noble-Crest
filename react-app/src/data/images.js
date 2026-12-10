@@ -1,4 +1,4 @@
-const U = (id, w = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`
+const U = (id, w = 1080) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`
 
 export const IMG = {
   tower: U('photo-1545324418-cc1a3fa10c00'),

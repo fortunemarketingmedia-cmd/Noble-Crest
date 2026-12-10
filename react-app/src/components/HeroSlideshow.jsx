@@ -31,7 +31,7 @@ export default function HeroSlideshow({ slides }) {
       image.decoding = 'async'
       image.onload = () => setLoaded((current) => new Set(current).add(next))
       image.src = slides[next].src
-    }, active === 0 ? 200 : 100)
+    }, active === 0 ? 1200 : 150)
     return () => window.clearTimeout(timer)
   }, [active, slides])
 
