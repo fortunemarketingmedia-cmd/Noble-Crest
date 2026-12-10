@@ -1,66 +1,87 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { reduceMotion } from '../lib/scrollSetup'
-import TowerMark from './TowerMark'
 
 /**
- * Scroll-scrubbed shape reveal: an arch-shaped window onto a project photo
- * shrinks from full-bleed to a small centred mark as the section scrolls.
- * Built with CSS `position: sticky` (not a GSAP pin) + a scrubbed
- * `transform: scale()` on the clipped wrapper, per DESIGN-NOTES.md's
- * confirmed reference architecture. Degrades to a static small arch with
- * the caption already visible when motion is reduced.
+ * Scroll-scrubbed architectural showcase: an uncropped, rounded iOS-style
+ * frame expands smoothly with subtle inner parallax depth as it enters the
+ * viewport, paired with a frosted-glass caption pill. Degrades cleanly when
+ * reduced motion is preferred.
  */
 export default function ShapeReveal({ image, caption }) {
   const wrapRef = useRef(null)
-  const windowRef = useRef(null)
+  const frameRef = useRef(null)
+  const imgRef = useRef(null)
   const captionRef = useRef(null)
 
   useEffect(() => {
     if (reduceMotion) return undefined
-    const el = windowRef.current
-    const caption = captionRef.current
+    const frame = frameRef.current
+    const img = imgRef.current
+    const cap = captionRef.current
     const ctx = gsap.context(() => {
-      const tween = gsap.fromTo(
-        el,
-        { scale: 1 },
+      gsap.fromTo(
+        frame,
+        { scale: 0.93 },
         {
-          scale: 0.1,
+          scale: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: wrapRef.current,
-            start: 'top top',
-            end: '+=120%',
+            start: 'top 85%',
+            end: 'center center',
             scrub: true,
-            onUpdate: (self) => {
-              if (caption) caption.style.opacity = self.progress > 0.82 ? String((self.progress - 0.82) / 0.18) : '0'
-            },
           },
         },
       )
-      return () => tween.scrollTrigger?.kill()
-    })
+      gsap.fromTo(
+        img,
+        { yPercent: -5, scale: 1.07 },
+        {
+          yPercent: 4,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        },
+      )
+      if (cap) {
+        gsap.fromTo(
+          cap,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: wrapRef.current,
+              start: 'top 65%',
+              toggleActions: 'play none none none',
+            },
+          },
+        )
+      }
+    }, wrapRef)
     return () => ctx.revert()
   }, [])
 
   return (
-    <div className="shape-reveal" ref={wrapRef}>
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        <defs>
-          <clipPath id="archClip" clipPathUnits="objectBoundingBox">
-            <path d="M 0.5 0 C 0.72 0 0.88 0.16 0.88 0.38 L 0.88 1 L 0.12 1 L 0.12 0.38 C 0.12 0.16 0.28 0 0.5 0 Z" />
-          </clipPath>
-        </defs>
-      </svg>
-      <div className="shape-reveal-sticky">
-        <div className="shape-reveal-window" ref={windowRef}>
-          <img src={image} alt="" loading="eager" decoding="async" />
-        </div>
-        <div className="shape-reveal-caption" ref={captionRef} style={{ opacity: reduceMotion ? 1 : undefined }}>
-          <TowerMark size={22} color="var(--gold2)" />
-          <span className="rd-label">{caption}</span>
+    <section className="shape-reveal" ref={wrapRef} aria-label={caption}>
+      <div className="wrap">
+        <div className="shape-reveal-window" ref={frameRef}>
+          <img ref={imgRef} src={image} alt={caption} loading="lazy" decoding="async" />
+          <div className="shape-reveal-scrim" />
+          <div className="shape-reveal-caption" ref={captionRef}>
+            <img className="shape-reveal-crest" src="/favicon.png" alt="" aria-hidden="true" />
+            <span className="rd-label">{caption}</span>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

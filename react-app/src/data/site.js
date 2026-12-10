@@ -9,12 +9,30 @@ export const NAV_ITEMS = [
 ]
 
 export const PROJECT_LINKS = [
-  { to: '/projects/commercial', label: 'Commercial' },
+  { to: '/projects/jv', label: 'JV (Joint Venture)' },
+  { to: '/projects/interior', label: 'Interior' },
+  { to: '/projects/travel', label: 'Travel' },
+  { to: '/projects/land', label: 'Land – (Residential / Commercial)' },
+  { to: '/projects/development', label: 'Development' },
   { to: '/projects/residential', label: 'Residential' },
+  {
+    to: '/projects/commercial',
+    label: 'Commercial',
+    children: [
+      { to: '/projects/flats', label: 'Flats' },
+      { to: '/projects/shops', label: 'Shops' },
+      { to: '/projects/showrooms', label: 'Showrooms' },
+    ],
+  },
+  { to: '/projects/education-consulting', label: 'Education Consulting (Healthcare Industry) National & International' },
   { to: '/projects/sale', label: 'Sale' },
   { to: '/projects/rent', label: 'Rent' },
   { to: '/projects/lease', label: 'Lease' },
 ]
+
+export const ALL_PROJECT_LINKS = PROJECT_LINKS.flatMap((item) =>
+  item.children ? [{ to: item.to, label: item.label }, ...item.children] : [item],
+)
 
 export const SERVICES = [
   ['Property Consultation & Advisory', 'A clear starting point for clients who want to explore real estate but need help defining the right direction. We begin with location, property type, purpose, budget, timeline and priorities so the conversation stays relevant.'],

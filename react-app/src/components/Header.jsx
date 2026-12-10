@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { COMPANY } from '../data/config'
+import { PROJECT_LINKS } from '../data/site'
 import { EnquireLink } from './EnquireModal'
-import TowerMark from './TowerMark'
 
 const LEFT_ITEMS = [
   { to: '/', label: 'Home' },
@@ -51,11 +51,29 @@ export default function Header() {
           {LEFT_ITEMS.map((item) => <li key={item.to}><NavLink to={item.to} end={item.to === '/'}>{item.label}</NavLink></li>)}
         </ul>
         <Link to="/" className="site-nav-brand" aria-label="Nobelcrest Properties home">
-          <TowerMark size={26} color="var(--gold2)" />
-          <span className="site-nav-word">NOBELCREST</span>
+          <img className="site-nav-logo" src="/nobelcrest-logo-light.png" alt="Nobelcrest Properties LLP" />
         </Link>
         <ul className="site-nav-group right">
-          {RIGHT_ITEMS.map((item) => <li key={item.to}><NavLink to={item.to}>{item.label}</NavLink></li>)}
+          {RIGHT_ITEMS.map((item) => item.to === '/projects' ? (
+            <li key={item.to} className="site-nav-has-drop">
+              <NavLink to={item.to}>{item.label}</NavLink>
+              <div className="site-nav-dropdown" aria-label="Project categories">
+                <Link className="site-nav-drop-all" to="/projects">All Projects &amp; Verticals <i>↗</i></Link>
+                <div className="site-nav-drop-grid">
+                  {PROJECT_LINKS.map((proj) => (
+                    <div key={proj.to} className="site-nav-drop-item">
+                      <Link to={proj.to}>{proj.label}</Link>
+                      {proj.children && (
+                        <div className="site-nav-drop-sub">
+                          {proj.children.map((sub) => <Link key={sub.to} to={sub.to}>{sub.label}</Link>)}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ) : <li key={item.to}><NavLink to={item.to}>{item.label}</NavLink></li>)}
           <li>{COMPANY.phone
             ? <a className="site-nav-phone" href={`tel:${COMPANY.phone}`}>{COMPANY.phone}</a>
             : <EnquireLink className="site-nav-phone">Speak With Our Team</EnquireLink>}</li>
@@ -87,7 +105,7 @@ export default function Header() {
               </motion.div>
             ))}
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.1 + ALL_ITEMS.length * 0.07 }}>
-              <TowerMark size={28} color="var(--gold2)" />
+              <img className="mobile-menu-logo" src="/nobelcrest-logo-light.png" alt="Nobelcrest Properties LLP" />
             </motion.div>
           </motion.div>
         )}
